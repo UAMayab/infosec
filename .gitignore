@@ -14,9 +14,11 @@ usernames.txt
 
 # User defined directories
 slides/
-vm_labs/.vagrant/
 name_picker.py
 instructor/
-vm_labs/lab2/.vagrant/
 .claude/
 metasploitable3-workspace/
+
+# Vagrant runtime state — never commit (binary VM state, hundreds of MB)
+.vagrant/
+*.box

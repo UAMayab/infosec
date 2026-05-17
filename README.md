@@ -8,8 +8,21 @@
 
 #### Office Hours: Zoom, Monday & Friday, 30 min after class.
 
+---
 
+## 🟢 Now Running — Summer 2026 (Intensive)
 
+A **5-week intensive version** of this course runs June 1 — July 3, 2026.
+Daily M–F, oral defense on every lab, single midterm + final.
+
+➡ **[Open the Summer 2026 syllabus](summer2026/README.md)**
+
+The Summer 2026 build includes a fresh narrative arc — CipherWatch
+Intelligence engagements across AEGIS Energy, VITALIS Healthcare, and
+the BOSPHORUS Collective — with rewritten Lab 9, Lab 11, Lab 12,
+midterm, and final exam. Lab 0 / 7 / 8 / 10 are reused as-is.
+
+---
 
 # Cybersecurity – Spring 2026 
 ## INTRODUCTION 
