@@ -1,0 +1,214 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+#
+# ============================================================
+#  OPERATION NIGHTCRAWLER — Final Exam Network
+#  AEGIS Energy Authority — Regional Grid Operations
+#  Summer 2026 | Cybersecurity Final Exam
+#
+#  APT Threat Intelligence Scenario:
+#    Student plays a SOC analyst at CipherWatch Intelligence
+#    tasked with tracing the NIGHTCRAWLER APT group through
+#    AEGIS Energy Authority's compromised infrastructure.
+# ============================================================
+#
+#  Topology:
+#    Public Edge       : 10.10.10.0/24   (aegis_dmz)
+#    Operations Network: 192.168.50.0/24 (aegis_ops)
+#
+#  Nodes:
+#    attacker     10.10.10.5         — CipherWatch analyst terminal
+#    gateway      10.10.10.1         — AEGIS edge router (multi-homed)
+#                 192.168.50.1
+#    web01        10.10.10.10        — AEGIS customer portal (DMZ)
+#    ftp01        10.10.10.20        — AEGIS field tech FTP (DMZ)
+#    intranet     192.168.50.10      — AEGIS internal tools (Ops)
+#    dbserver     192.168.50.20      — AEGIS grid energy DB (Ops)
+#    workstation  192.168.50.30      — AEGIS SCADA operator (Ops)
+#
+#  Requirements:
+#    - VirtualBox >= 6.1  (or libvirt — see provider notes below)
+#    - Vagrant >= 2.3
+#    - Disk space: ~3 GB for all boxes
+#    - RAM: ~2 GB total recommended
+#
+#  Usage:
+#    vagrant up                  # Spin up all nodes
+#    vagrant up attacker web01   # Spin up specific nodes
+#    vagrant ssh attacker        # SSH into analyst terminal
+#    vagrant destroy -f          # Tear down everything
+# ============================================================
+
+Vagrant.configure("2") do |config|
+
+  # ---------------------------------------------------------
+  # Global defaults
+  # ---------------------------------------------------------
+  config.vm.box = "generic/alpine319"
+  config.vm.box_check_update = false
+
+  # Force rsync-based shared folder — generic/alpine319 has no VirtualBox
+  # Guest Additions, so the default vboxfs mount fails. Rsync works without them.
+  # Plaintext provision scripts are excluded; only loader.sh + .enc files sync.
+  config.vm.synced_folder ".", "/vagrant", type: "rsync",
+    rsync__exclude: [
+      ".git/",
+      ".vagrant/",
+      "tools/",
+      "provision/attacker.sh",
+      "provision/gateway.sh",
+      "provision/web01.sh",
+      "provision/ftp01.sh",
+      "provision/intranet.sh",
+      "provision/dbserver.sh",
+      "provision/workstation.sh"
+    ]
+
+  # Default VirtualBox provider settings (low footprint)
+  config.vm.provider "virtualbox" do |vb|
+    vb.memory = 256
+    vb.cpus   = 1
+    vb.linked_clone = true
+    vb.customize ["modifyvm", :id, "--natdnshostresolver1", "on"]
+    vb.customize ["modifyvm", :id, "--ioapic", "on"]
+  end
+
+  # ---------------------------------------------------------
+  # NODE 1 — ATTACKER (CipherWatch Analyst Terminal)
+  # Role   : Threat intel analyst workstation, DMZ entry point
+  # Network: DMZ only (10.10.10.5)
+  # ---------------------------------------------------------
+  config.vm.define "attacker" do |node|
+    node.vm.hostname = "cipherwatch-term"
+    node.vm.network "private_network",
+      ip: "10.10.10.5",
+      virtualbox__intnet: "aegis_dmz"
+
+    node.vm.provider "virtualbox" do |vb|
+      vb.memory = 512   # Slightly more RAM for tooling
+      vb.name   = "summer_attacker"
+    end
+
+    node.vm.provision "shell", inline: "sh /vagrant/provision/loader.sh attacker"
+  end
+
+  # ---------------------------------------------------------
+  # NODE 2 — GATEWAY (AEGIS Edge Router)
+  # Role   : Multi-homed DMZ↔Ops router, pivot point
+  # Network: DMZ (10.10.10.1) + Ops (192.168.50.1)
+  # Vulns  : Weak SSH credentials discoverable via FTP
+  # ---------------------------------------------------------
+  config.vm.define "gateway" do |node|
+    node.vm.hostname = "aegis-edge-rtr"
+    node.vm.network "private_network",
+      ip: "10.10.10.1",
+      virtualbox__intnet: "aegis_dmz"
+    node.vm.network "private_network",
+      ip: "192.168.50.1",
+      virtualbox__intnet: "aegis_ops"
+
+    node.vm.provider "virtualbox" do |vb|
+      vb.name = "summer_gateway"
+    end
+
+    node.vm.provision "shell", inline: "sh /vagrant/provision/loader.sh gateway"
+  end
+
+  # ---------------------------------------------------------
+  # NODE 3 — WEB01 (AEGIS Customer Portal)
+  # Role   : Nginx + PHP + MariaDB customer billing portal
+  # Network: DMZ (10.10.10.10)
+  # Vulns  : SQL Injection on login page
+  # ---------------------------------------------------------
+  config.vm.define "web01" do |node|
+    node.vm.hostname = "aegis-portal"
+    node.vm.network "private_network",
+      ip: "10.10.10.10",
+      virtualbox__intnet: "aegis_dmz"
+
+    node.vm.provider "virtualbox" do |vb|
+      vb.memory = 384   # PHP + MariaDB need a bit more
+      vb.name   = "summer_web01"
+    end
+
+    node.vm.provision "shell", inline: "sh /vagrant/provision/loader.sh web01"
+  end
+
+  # ---------------------------------------------------------
+  # NODE 4 — FTP01 (AEGIS Field Tech FTP)
+  # Role   : vsftpd file server for field engineering data
+  # Network: DMZ (10.10.10.20)
+  # Vulns  : Anonymous FTP enabled, sensitive files exposed
+  # ---------------------------------------------------------
+  config.vm.define "ftp01" do |node|
+    node.vm.hostname = "aegis-ftp"
+    node.vm.network "private_network",
+      ip: "10.10.10.20",
+      virtualbox__intnet: "aegis_dmz"
+
+    node.vm.provider "virtualbox" do |vb|
+      vb.name = "summer_ftp01"
+    end
+
+    node.vm.provision "shell", inline: "sh /vagrant/provision/loader.sh ftp01"
+  end
+
+  # ---------------------------------------------------------
+  # NODE 5 — INTRANET (AEGIS Internal Tools)
+  # Role   : Apache2 + CGI internal employee tools
+  # Network: Ops (192.168.50.10)
+  # Vulns  : Command injection via CGI parameter
+  # ---------------------------------------------------------
+  config.vm.define "intranet" do |node|
+    node.vm.hostname = "aegis-intranet"
+    node.vm.network "private_network",
+      ip: "192.168.50.10",
+      virtualbox__intnet: "aegis_ops"
+
+    node.vm.provider "virtualbox" do |vb|
+      vb.name = "summer_intranet"
+    end
+
+    node.vm.provision "shell", inline: "sh /vagrant/provision/loader.sh intranet"
+  end
+
+  # ---------------------------------------------------------
+  # NODE 6 — DBSERVER (AEGIS Grid Energy Database)
+  # Role   : MariaDB grid operations database
+  # Network: Ops (192.168.50.20)
+  # Vulns  : Remote root with no password, bound to 0.0.0.0
+  # ---------------------------------------------------------
+  config.vm.define "dbserver" do |node|
+    node.vm.hostname = "aegis-griddb"
+    node.vm.network "private_network",
+      ip: "192.168.50.20",
+      virtualbox__intnet: "aegis_ops"
+
+    node.vm.provider "virtualbox" do |vb|
+      vb.memory = 384
+      vb.name   = "summer_dbserver"
+    end
+
+    node.vm.provision "shell", inline: "sh /vagrant/provision/loader.sh dbserver"
+  end
+
+  # ---------------------------------------------------------
+  # NODE 7 — WORKSTATION (AEGIS SCADA Operator)
+  # Role   : Grid operator workstation (final target)
+  # Network: Ops (192.168.50.30)
+  # Vulns  : Weak SSH creds + sudo GTFOBin privilege escalation
+  # ---------------------------------------------------------
+  config.vm.define "workstation" do |node|
+    node.vm.hostname = "aegis-scada-ws"
+    node.vm.network "private_network",
+      ip: "192.168.50.30",
+      virtualbox__intnet: "aegis_ops"
+
+    node.vm.provider "virtualbox" do |vb|
+      vb.name = "summer_workstation"
+    end
+
+    node.vm.provision "shell", inline: "sh /vagrant/provision/loader.sh workstation"
+  end
+
+end

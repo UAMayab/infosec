@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard — VITALIS Regional Health</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="/" class="nav__brand">
+      <div class="nav__logo">VT</div>
+      <div>
+        <div class="nav__brand-name">VITALIS Regional Health</div>
+        <div class="nav__brand-tagline">HIPAA Compliant · Est. 1992</div>
+      </div>
+    </a>
+    <ul class="nav__links">
+      <li><a href="/dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="/appointment.html">Appointments</a></li>
+      <li><a href="#">Prescriptions</a></li>
+      <li><a href="#">Records</a></li>
+    </ul>
+    <div class="nav__actions">
+      <span class="nav__user">Welcome, <strong id="nav-name">…</strong></span>
+      <button class="btn btn--ghost btn--sm" id="logout-btn" style="color:rgba(255,255,255,.70)">Sign Out</button>
+    </div>
+  </div>
+</nav>
+
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar__section">
+      <div class="sidebar__label">Accounts</div>
+      <ul class="sidebar__nav">
+        <li><a href="/dashboard.html" class="active">Overview</a></li>
+        <li><a href="#">Visit History</a></li>
+        <li><a href="#">Records</a></li>
+        <li><a href="#">Lab Results</a></li>
+      </ul>
+    </div>
+    <div class="sidebar__section">
+      <div class="sidebar__label">Prescriptions</div>
+      <ul class="sidebar__nav">
+        <li><a href="/appointment.html">Schedule Appointment</a></li>
+        <li><a href="#">Pharmacy</a></li>
+        <li><a href="#">Appointments</a></li>
+      </ul>
+    </div>
+    <div class="sidebar__section">
+      <div class="sidebar__label">Tools</div>
+      <ul class="sidebar__nav">
+        <li><a href="#">Visit Trends</a></li>
+        <li><a href="#">Care Goals</a></li>
+        <li><a href="#">Alerts &amp; Notifications</a></li>
+        <li><a href="#">Security Settings</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main">
+    <div class="page-header">
+      <div class="page-header__eyebrow">Patient Portal Overview</div>
+      <h1 class="page-header__title" id="welcome-msg">Good morning</h1>
+      <p class="page-header__sub">Last login: <span id="last-login">—</span></p>
+    </div>
+
+    <!-- CMO/Admin flag banner (shown only for privileged roles) -->
+    <div id="cmo-banner" style="display:none" class="alert alert--warn mb-2">
+      <div>
+        <strong>Privileged Account Notice:</strong> You are logged in with elevated privileges.
+        Chief Medical Officer access token validated. <span id="cmo-flag" class="text-mono"></span>
+      </div>
+    </div>
+
+    <!-- Patient record summary tiles -->
+    <div id="records-grid" class="account-grid">
+      <div class="record-tile" style="opacity:.4">
+        <div class="record-tile__type">Loading…</div>
+        <div class="record-tile__num">MRN-XXX-XXX-XXXX</div>
+        <div class="record-tile__bal">$——</div>
+        <div class="record-tile__lbl">Record Type</div>
+      </div>
+    </div>
+
+    <!-- Stats row -->
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat__label">Active Records</div>
+        <div class="stat__value" id="active-records">$——</div>
+        <div class="stat__change stat__change--up">2 active records</div>
+      </div>
+      <div class="stat">
+        <div class="stat__label">Upcoming Visits</div>
+        <div class="stat__value">0</div>
+        <div class="stat__change stat__change--up">No pending activity</div>
+      </div>
+      <div class="stat">
+        <div class="stat__label">Recent Co-pays</div>
+        <div class="stat__value" id="recent-copays">$——</div>
+        <div class="stat__change stat__change--down">↓ 8.1% vs last quarter</div>
+      </div>
+      <div class="stat">
+        <div class="stat__label">Profile Score</div>
+        <div class="stat__value text-success">92 / 100</div>
+        <div class="stat__change">MFA enabled</div>
+      </div>
+    </div>
+
+    <!-- Recent transactions -->
+    <div class="card">
+      <div class="card__head">
+        <div>
+          <div class="card__title">Recent Visits</div>
+          <div class="card__sub">Showing last 30 days — Account <span id="active-record-num">—</span></div>
+        </div>
+        <button class="btn btn--outline btn--sm" id="load-visits-btn">Load Visit History</button>
+      </div>
+      <div class="card__body" style="padding:0">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Co-pay</th>
+                <th>Visit Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="visit-body">
+              <tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--gray-400)">Loading visits…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card__foot d-flex justify-between align-center">
+        <span>Record ID: <span id="footer-record-id" class="text-mono">—</span></span>
+        <a href="#" class="text-sm">Download CSV</a>
+      </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="row mt-3">
+      <div class="col">
+        <div class="card">
+          <div class="card__head"><div class="card__title">Quick Actions</div></div>
+          <div class="card__body" style="display:flex;flex-wrap:wrap;gap:.75rem">
+            <a href="/appointment.html" class="btn btn--primary">Schedule Appointment</a>
+            <button class="btn btn--outline">Request Refill</button>
+            <button class="btn btn--outline">Add Dependent</button>
+            <button class="btn btn--outline">Download Records</button>
+          </div>
+        </div>
+      </div>
+      <div class="col" style="max-width:320px">
+        <div class="card">
+          <div class="card__head"><div class="card__title">Security Alert</div></div>
+          <div class="card__body">
+            <div class="alert alert--ok" style="margin-bottom:0">
+              <span>✓</span>
+              <div>Your record has no suspicious access in the last 30 days.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer class="footer" style="padding:.875rem 1.5rem">
+  <div class="footer__bottom" style="margin:0;padding:0;border:none">
+    <span>© 2025 VITALIS Regional Health · HIPAA Compliant</span>
+    <span><a href="#">Privacy</a> · <a href="#">Security</a> · <a href="#">Help</a></span>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+<script>
+  const token = localStorage.getItem('vt_token');
+  const user  = JSON.parse(localStorage.getItem('vt_user') || '{}');
+  if (!token) { window.location.href = '/login.html'; }
+
+  document.getElementById('nav-name').textContent = user.name || user.username || '?';
+  document.getElementById('welcome-msg').textContent = 'Good morning, ' + (user.name || user.username);
+  document.getElementById('last-login').textContent = new Date().toLocaleString();
+
+  // Show CFO/admin flag banner
+  if (user.role === 'cmo' || user.role === 'admin') {
+    document.getElementById('cmo-banner').style.display = 'flex';
+    document.getElementById('cmo-flag').textContent = 'FLAG{r0cky0u_cr4ck3d_cm0_p4ssw0rd}';
+  }
+
+  // Load patient records
+  fetch('/api/records', { headers: { 'Authorization': 'Bearer ' + token } })
+    .then(r => r.json())
+    .then(data => {
+      const grid = document.getElementById('records-grid');
+      const records = data.records || [];
+      if (!records.length) { grid.innerHTML = '<p class="text-muted">No patient records found.</p>'; return; }
+
+      grid.innerHTML = records.map(r => {
+        const typeLabel = ({
+          general: 'General Care',
+          specialty: 'Specialty Care',
+          mental_health: 'Mental Health',
+          executive_phys: 'Executive Physical',
+          confidential: 'Confidential',
+          system_account: 'System Account',
+        })[r.record_type] || r.record_type;
+        const lastVisit = r.last_visit || '—';
+        return `<div class="record-tile" data-id="${r.id}" style="cursor:pointer" onclick="loadVisits(${r.id},'${r.mrn}')">
+          <div class="record-tile__type">${typeLabel}</div>
+          <div class="record-tile__num">${r.mrn}</div>
+          <div class="record-tile__bal" style="font-size:1.25rem">${lastVisit}</div>
+          <div class="record-tile__lbl">Last Visit</div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('active-records').textContent = records.length;
+
+      // Auto-load first record's visits
+      if (records[0]) loadVisits(records[0].id, records[0].mrn);
+    });
+
+  function loadVisits(recordId, mrn) {
+    document.getElementById('active-record-num').textContent = mrn;
+    document.getElementById('footer-record-id').textContent = recordId;
+
+    fetch(`/api/visits?record_id=${recordId}`, { headers: { 'Authorization': 'Bearer ' + token } })
+      .then(r => r.json())
+      .then(data => {
+        const tbody = document.getElementById('visit-body');
+        const visits = data.visits || [];
+        if (!visits.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--gray-400)">No visits found.</td></tr>';
+          return;
+        }
+        let copays = 0;
+        tbody.innerHTML = visits.map(v => {
+          copays += (v.copay || 0);
+          return `<tr>
+            <td class="text-mono text-sm">${v.date}</td>
+            <td>${v.description}${v.notes ? `<br><small class="text-muted text-xs">${v.notes}</small>` : ''}</td>
+            <td class="text-mono">${fmt(v.copay)}</td>
+            <td class="text-mono text-sm">${fmt(v.balance_after)}</td>
+            <td><span class="badge badge--ok">Completed</span></td>
+          </tr>`;
+        }).join('');
+        document.getElementById('recent-copays').textContent = fmt(copays);
+      });
+  }
+
+  document.getElementById('load-visits-btn').onclick = () => {
+    const id = prompt('Enter Record ID to load visit history:');
+    if (id) loadVisits(id, `MRN-XXX-XXX-${id.padStart(4,'0')}`);
+  };
+
+  document.getElementById('logout-btn').onclick = () => {
+    localStorage.clear();
+    window.location.href = '/login.html';
+  };
+
+  function fmt(n) {
+    return '$' + Math.abs(Number(n)).toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 });
+  }
+</script>
+</body>
+</html>

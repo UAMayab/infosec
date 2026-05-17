@@ -1,0 +1,85 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+#
+# ============================================================
+#  OPERATION IRON CURTAIN — Summer 2026 Midterm
+#  AEGIS Energy Authority — SOC Sensor Deployment
+#  CipherWatch Intelligence — Pre-Engagement Detection
+# ============================================================
+#
+#  Story context:
+#    Before CipherWatch was fully engaged on the NIGHTCRAWLER
+#    attribution case (the Summer 2026 final), AEGIS asked us to
+#    deploy a Snort sensor on their field-tech segment to monitor
+#    for ongoing reconnaissance. This midterm captures that
+#    pre-engagement work.
+#
+#  Network layout:
+#    intnet_recon  (10.0.1.0/24)    : aegis-ids (10.0.1.10)    + recon-node (10.0.1.30)
+#    intnet_field  (192.168.50.0/24): aegis-ids (192.168.50.10) + field-portal (192.168.50.20)
+#
+#  Note: field segment uses 192.168.50.0/24 to avoid collision with the
+#  Vagrant default NAT subnet (10.0.2.0/24).
+#
+#  Snort monitors the intnet_recon interface in promiscuous mode.
+#  IP forwarding is enabled on aegis-ids so traffic can flow between segments.
+# ============================================================
+
+Vagrant.configure("2") do |config|
+
+  # ---------------------------------------------------------
+  # AEGIS-IDS — Snort sensor (Ubuntu 22.04 + Snort 2.9)
+  # ---------------------------------------------------------
+  config.vm.define "snort-ids" do |ids|
+    ids.vm.box      = "ubuntu/jammy64"
+    ids.vm.hostname = "aegis-ids"
+    ids.vm.network "private_network", ip: "10.0.1.10",
+      virtualbox__intnet: "ironcurtain_recon"
+    ids.vm.network "private_network", ip: "192.168.50.10",
+      virtualbox__intnet: "ironcurtain_field"
+    ids.vm.provider "virtualbox" do |vb|
+      vb.name   = "summer_midterm_snort_ids"
+      vb.memory = 1024
+      vb.cpus   = 2
+      # Allow promiscuous mode on the recon-segment interface (eth1/enp0s8)
+      vb.customize ["modifyvm", :id, "--nicpromisc2", "allow-all"]
+    end
+    ids.vm.provision "shell", path: "provision/snort-ids.sh"
+  end
+
+  # ---------------------------------------------------------
+  # FIELD-PORTAL — AEGIS field-tech web/FTP server (Alpine)
+  # The asset NIGHTCRAWLER is probing. Hosts nginx + vsftpd + sshd.
+  # ---------------------------------------------------------
+  config.vm.define "target" do |tgt|
+    tgt.vm.box      = "generic/alpine319"
+    tgt.vm.hostname = "aegis-field-portal"
+    tgt.vm.network "private_network", ip: "192.168.50.20",
+      virtualbox__intnet: "ironcurtain_field"
+    tgt.vm.provider "virtualbox" do |vb|
+      vb.name   = "summer_midterm_target"
+      vb.memory = 512
+      vb.cpus   = 1
+    end
+    tgt.vm.provision "shell", path: "provision/target.sh"
+  end
+
+  # ---------------------------------------------------------
+  # RECON-NODE — Simulated NIGHTCRAWLER reconnaissance vantage.
+  # Pre-loaded with nmap, hping3, nikto, ftp — the same TTPs
+  # the APT used in the lead-up to the breach.
+  # ---------------------------------------------------------
+  config.vm.define "attacker" do |atk|
+    atk.vm.box      = "generic/alpine319"
+    atk.vm.hostname = "recon-node"
+    atk.vm.network "private_network", ip: "10.0.1.30",
+      virtualbox__intnet: "ironcurtain_recon"
+    atk.vm.provider "virtualbox" do |vb|
+      vb.name   = "summer_midterm_attacker"
+      vb.memory = 512
+      vb.cpus   = 1
+    end
+    atk.vm.provision "shell", path: "provision/attacker.sh"
+  end
+
+end

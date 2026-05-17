@@ -1,0 +1,12 @@
+# Instructor-only — never distribute to students
+INSTRUCTOR.md
+
+# Vagrant runtime
+.vagrant/
+
+# Submissions + grades
+submissions/
+grades/
+
+# Logs
+*.log

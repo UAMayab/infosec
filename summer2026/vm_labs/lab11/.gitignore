@@ -1,0 +1,12 @@
+# Submissions + grades
+submissions/
+grades/
+
+# Wardriving capture data — never commit (contains real BSSIDs from your area)
+*.csv
+*.netxml
+*.kismet.netxml
+*.kml
+*.cap
+*.pcap
+wardriving/

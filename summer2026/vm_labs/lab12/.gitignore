@@ -1,0 +1,13 @@
+# Submissions + grades
+submissions/
+grades/
+
+# Vagrant runtime
+.vagrant/
+
+# Logs
+*.log
+
+# Captures (don't commit student-generated tcpdump output)
+*.pcap
+*.cap

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Q4 2025 HIPAA Audit Memo — CONFIDENTIAL — VITALIS Regional Health</title>
+  <style>
+    body { font-family: 'Times New Roman', serif; max-width: 860px; margin: 40px auto; padding: 0 2rem; color: #1a1a1a; line-height: 1.7; }
+    .letterhead { border-bottom: 3px solid #0b1d3a; padding-bottom: 1rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-end; }
+    .letterhead-brand { font-size: 1.5rem; font-weight: bold; color: #0b1d3a; }
+    .letterhead-sub { font-size: .75rem; color: #666; letter-spacing: .08em; text-transform: uppercase; }
+    .letterhead-meta { text-align: right; font-size: .8125rem; color: #444; }
+    .confidential-banner { background: #7c0000; color: #fff; text-align: center; padding: .5rem; font-weight: bold; letter-spacing: .15em; text-transform: uppercase; font-size: .875rem; margin-bottom: 2rem; }
+    h1 { font-size: 1.375rem; color: #0b1d3a; margin-bottom: .25rem; }
+    h2 { font-size: 1.125rem; color: #0b1d3a; border-bottom: 1px solid #ccc; padding-bottom: .25rem; margin: 1.5rem 0 .75rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .9rem; }
+    th { background: #0b1d3a; color: #fff; padding: .5rem .75rem; text-align: left; font-weight: 600; }
+    td { padding: .4375rem .75rem; border-bottom: 1px solid #ddd; }
+    tr:nth-child(even) td { background: #f9f9f9; }
+    .footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #ccc; font-size: .8rem; color: #666; }
+    .ref { background: #f0f4ff; border: 1px solid #c5d0ef; border-radius: 4px; padding: .5rem .875rem; font-family: monospace; font-size: .875rem; color: #1a3260; margin: 1rem 0; }
+    .redacted { background: #1a1a1a; color: #1a1a1a; border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+<div class="confidential-banner">⚠ Confidential — Internal Distribution Only — Do Not Forward ⚠</div>
+
+<div class="letterhead">
+  <div>
+    <div class="letterhead-brand">VITALIS Regional Health</div>
+    <div class="letterhead-sub">Office of the Chief Medical Officer</div>
+  </div>
+  <div class="letterhead-meta">
+    Date: December 18, 2025<br>
+    Classification: RESTRICTED<br>
+    Distribution: Board + C-Suite + HIPAA Privacy Officer
+  </div>
+</div>
+
+<h1>Q4 2025 HIPAA Audit Findings &amp; Outlook — Internal Memorandum</h1>
+<p><strong>From:</strong> Dr. Catherine Vance, CMO</p>
+<p><strong>To:</strong> Board of Directors, Executive Committee, HIPAA Privacy Officer</p>
+<p><strong>Re:</strong> Q4 2025 HIPAA Audit Summary / FY2026 Compliance Projections</p>
+
+<h2>1. Executive Summary</h2>
+<p>
+  VITALIS Regional Health closed Q4 2025 with <strong>zero reportable PHI breaches</strong>
+  for the calendar year — a notable improvement from FY2024. Patient portal adoption reached
+  68% of active patients, exceeding our internal goal of 60%. Total PHI records under
+  management reached <strong>1.2 million across 7 facilities</strong>. The new
+  patient portal (v3.4.1) went live in November 2025 and now handles 92% of inbound
+  patient inquiries.
+</p>
+
+<h2>2. HIPAA Audit Performance — Q4 2025</h2>
+<table>
+  <thead><tr><th>Metric</th><th>Q3 2025</th><th>Q4 2025</th><th>YoY Change</th></tr></thead>
+  <tbody>
+    <tr><td>PHI access events logged</td><td>1.42M</td><td>1.58M</td><td>+11.3%</td></tr>
+    <tr><td>Anomalous access flags</td><td>17</td><td>11</td><td>-35.3% ▼</td></tr>
+    <tr><td>Reportable breaches</td><td>0</td><td>0</td><td>— ▼</td></tr>
+    <tr><td>Patient privacy complaints</td><td>4</td><td>2</td><td>-50.0% ▼</td></tr>
+    <tr><td>Audit log retention compliance</td><td>99.6%</td><td>99.8%</td><td>+0.2%</td></tr>
+    <tr><td>BAA renewals on-time</td><td>91%</td><td>97%</td><td>+6.6% ▲</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Patient Portal &amp; EHR Integration Update</h2>
+<p>
+  The new patient portal (version 3.4.1) went live in November 2025.
+  Adoption rates exceed projections, with 68% of primary care patients
+  now using digital-first channels. The HL7 integration layer supports
+  <strong>provider webhook callbacks</strong> for appointment reminders — this feature
+  is currently available to care teams and will be opened to third-party care
+  coordinators in Q1 2026 pending security review.
+</p>
+<p>
+  <em>Note to IT Security:</em> The webhook notification endpoint was flagged for review
+  in our most recent internal audit (ref. VTL-SEC-2025-114). Pending resolution before Q2 2026 launch.
+</p>
+
+<h2>4. Risk &amp; Compliance</h2>
+<p>
+  Our annual penetration test (conducted by CipherWatch Intelligence, October 2025) identified
+  3 medium and 1 low severity findings in the patient portal. All items are tracked in
+  Jira under project VTL-SEC. Remediation deadline: Q1 2026.
+</p>
+
+<h2>5. FY2026 Budget Highlights</h2>
+<table>
+  <thead><tr><th>Initiative</th><th>Budget Allocation</th><th>Expected ROI</th></tr></thead>
+  <tbody>
+    <tr><td>Cybersecurity Infrastructure</td><td>$14.2M</td><td>Risk reduction</td></tr>
+    <tr><td>EHR Platform Enhancement</td><td>$22.8M</td><td>+18% clinician efficiency</td></tr>
+    <tr><td>Facility Network Optimization</td><td>$8.5M</td><td>-12% overhead</td></tr>
+    <tr><td>Clinical Talent Acquisition</td><td>$6.1M</td><td>Retention focus</td></tr>
+  </tbody>
+</table>
+
+<h2>6. Internal Reference</h2>
+<p>This document is part of the Q4 HIPAA Compliance Package. Archive reference number:</p>
+<div class="ref">
+  DOC-REF: VTL-CMO-Q4-2025-INTERNAL<br>
+  Audit Trail: FLAG{f0rc3d_br0w53_h1pa4_l34k}<br>
+  Retention: 7 years per HIPAA §164.530(j)
+</div>
+
+<div class="footer">
+  <p>VITALIS Regional Health — Confidential and Proprietary</p>
+  <p>This memorandum contains Protected Health Information references and material non-public business information. Unauthorized disclosure is prohibited under HIPAA Privacy Rule and may constitute a federal violation. Recipients must treat this document in accordance with VITALIS Information Security Policy IS-009.</p>
+  <p>If you received this document in error, contact <span class="redacted">privacy-officer@vitalishealth.internal</span> immediately.</p>
+</div>
+
+</body>
+</html>
