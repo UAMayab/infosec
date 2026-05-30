@@ -7,7 +7,7 @@
 | **Date** | [Date of wardriving session] |
 | **Duration** | [Start time] → [End time] |
 | **Scan Area** | [General description — neighborhood/district, no specific addresses] |
-| **OS** | [Kali Linux / ParrotOS — version] |
+| **OS** | [Kali Linux — version, e.g., 2025.1] |
 
 ---
 
@@ -170,7 +170,7 @@
 | Parameter | Value |
 |---|---|
 | Hardware | [Laptop model, WiFi card, GPS method] |
-| OS | [Kali/Parrot version] |
+| OS | [Kali Linux version, e.g., 2025.1] |
 | Tools | [airmon-ng version, airodump-ng version, wash version] |
 | Date & Time | [Date, start–end time] |
 | Scan Duration | [Minutes] |

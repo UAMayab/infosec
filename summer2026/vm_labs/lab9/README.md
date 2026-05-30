@@ -60,7 +60,7 @@ vagrant up
 #   http://localhost:8080      (from your host machine via port forward)
 ```
 
-Your attacker machine: your existing Kali / ParrotOS / lab VM. No additional Vagrant required.
+Your attacker machine: your Kali Linux VM (the required course OS). No additional Vagrant required.
 
 ---
 

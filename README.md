@@ -1,3 +1,5 @@
+<img src="banner_head.png" align="right" width="280" alt="DEFCON-style hacker workstation banner" />
+
 # Anahuac Mayab University 
 ## Information Technology and Digital Business Engineering 
 ## Cybersecurity – Spring 2026 

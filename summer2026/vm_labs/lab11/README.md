@@ -7,7 +7,7 @@
 
 - **Submission:** Individual — solo assignment
 - **Format:** Single Markdown document — `openair_[lastname].md`
-- **Tools:** Your own Kali Linux or ParrotOS installation
+- **Tools:** Your Kali Linux installation (the required course OS — see the main syllabus)
 - **Duration:** ~1–2 hour field session + report writing
 - **Calendar:** Launch Monday June 22, 2026 (Week 4) · Due Thursday June 25, 2026
 - **Oral defense:** Thursday June 25, 5 min/student
@@ -84,7 +84,7 @@ This is wardriving — a technique used by security researchers, red teams, and 
 
 By completing this lab you will demonstrate the ability to:
 
-1. Configure a WiFi adapter in monitor mode on Kali Linux / ParrotOS
+1. Configure a WiFi adapter in monitor mode on Kali Linux
 2. Use `airmon-ng` and `airodump-ng` to passively capture WiFi beacon data
 3. Integrate GPS telemetry into a wireless scan session using `gpsd`
 4. Use `wash` to identify WPS-enabled access points
@@ -98,9 +98,11 @@ By completing this lab you will demonstrate the ability to:
 
 ### Your Laptop
 
-This lab runs directly on your **Kali Linux or ParrotOS installation** — no VM required. You will use your laptop's built-in WiFi adapter for monitoring.
+This lab runs directly on your **Kali Linux installation** — you will use your laptop's built-in WiFi adapter for monitoring.
 
-> **Before lab day:** Verify your internal WiFi card supports monitor mode (see Part 1.1). Most modern cards on Kali/ParrotOS work. If yours does not, an external USB WiFi adapter (e.g., Alfa AWUS036ACH or AWUS036NHA) will work as a drop-in replacement — plug it in and it will appear as a separate wireless interface.
+> **IMPORTANT — bare-metal Kali strongly preferred for this lab:** WiFi monitor mode does NOT work reliably from a Kali VM. The virtualization layer typically hides the host's WiFi radio behind a NAT or bridged virtual NIC, which strips the raw 802.11 frames `airodump-ng` needs. For this lab specifically, boot Kali from a Live USB or a dual-boot install — or attach an external USB WiFi adapter (Alfa AWUS036ACH / AWUS036NHA) to your Kali VM via USB pass-through.
+
+> **Before lab day:** Verify your WiFi card supports monitor mode (see Part 1.1). Most modern internal cards on Kali work. If yours does not, an external USB WiFi adapter (Alfa AWUS036ACH or AWUS036NHA) is a drop-in replacement — plug it in and it will appear as a separate wireless interface.
 
 ### GPS Source
 
@@ -114,7 +116,7 @@ You need a GPS signal source. The recommended method uses your **smartphone**:
 
 The Android + USB tethering approach is covered step-by-step in Part 1.3.
 
-### Software (pre-installed on Kali/ParrotOS)
+### Software (pre-installed on Kali)
 
 Verify these are available:
 

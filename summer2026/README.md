@@ -33,6 +33,36 @@ If you can do the labs, you will pass. If you used AI to do the labs without und
 
 ---
 
+## REQUIRED STUDENT SETUP — Do This Before Day 1
+
+Spring 2026 allowed Kali Linux or ParrotOS interchangeably. That created friction — some tools were not on both, and "package not found" wasted hours of lab time. **For Summer 2026, the required student OS is Kali Linux.** No exceptions, no substitutions.
+
+### Attacker / student platform
+
+| Requirement | Value |
+|---|---|
+| **OS** | **Kali Linux 2025.x** (current rolling release at term start) |
+| **Install format** | Official Kali VirtualBox OVA (recommended) — `kali-linux-2025.x-virtualbox-amd64.ova` |
+| **Download** | <https://www.kali.org/get-kali/#kali-virtual-machines> |
+| **RAM allocated to VM** | 4 GB minimum (6 GB recommended) |
+| **Disk for VM** | 25 GB free |
+| **CPU cores** | 2 |
+| **Host RAM total** | 8 GB minimum, 16 GB recommended |
+
+### Why Kali specifically
+
+1. **Tool coverage.** Kali ships every tool you need across all 6 labs out of the box — aircrack-ng suite, sqlmap, nikto, hydra, john, hashcat, jwt_tool, ffuf, gobuster, metasploit, burp, wireshark, gpsd. ParrotOS is missing or has older versions of several of these.
+2. **Documentation density.** When you hit a problem at 11 PM the night before a submission, Kali has 10× more useful hits on Google than the same query for Parrot. Stack Overflow, Reddit, and the official Kali forum are all active.
+3. **Industry alignment.** Kali is the de facto standard for offensive security work and the OSCP exam. If you continue in this field, this is what you will use. Start now.
+
+### Lab target VMs
+
+The lab and exam VMs (Alpine 3.19, Ubuntu 22.04) are spun up via Vagrant + VirtualBox on your **host machine**, not inside Kali. Your Kali VM is your attacker terminal — the targets live in separate VirtualBox VMs that Vagrant manages.
+
+Total VirtualBox footprint at peak (mid-Week 5, NIGHTCRAWLER running): ~2.5 GB across 7 lab VMs + 6 GB for your Kali VM = **8.5 GB combined**. Plan accordingly.
+
+---
+
 ## ANTI-CHEATING POLICY — ORAL DEFENSES
 
 Every lab in this course requires:
