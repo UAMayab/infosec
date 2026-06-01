@@ -200,6 +200,12 @@ Every submission template includes a **5-point Lab Feedback section** (guarantee
 
 ---
 
+## 1-STUDENT DELIVERY — INTERACTION MODEL
+
+See [`interaction_model.md`](interaction_model.md) for the full week-to-week interaction cadence adapted for a single-student cohort: daily 3-hour research block structure, the two oral formats (THE BRIEF on Mondays / THE DEBRIEF on Thursdays), solo accountability mechanisms, and the escalation protocol.
+
+---
+
 ## HACK THE BOX (HTB)
 
 Optional but recommended. Student subscription is $8 USD/month. Use it to keep your skills sharp between sessions. The intensive pace means you'll have less in-class time for exploration — HTB is your supplementary playground.
