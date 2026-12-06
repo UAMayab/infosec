@@ -50,6 +50,31 @@ Spring 2027 runs **Monday, January 11 – Friday, May 7, 2027**: 17 weeks, inclu
 
 ---
 
+## WORKSHOPS
+
+| ID | Workshop | Description |
+|---|---|---|
+| WS-01 | [Introduction to Nmap](workshops/nmap101.md) | Host discovery, port scanning, and NSE scripts with the network mapper. |
+| WS-02 | [Operation CENOTE — Netcat: The Swiss Army Knife of Hacking](workshops/netcat_workshop.md) | Chat, file transfer, port scanning, banner grabbing, and reverse shells with netcat. |
+| WS-03 | [tcpdump & BPF Rules: Zero to Hero](workshops/tcpdump_bpf/tcpdump_workshop_guide.md) | Capture and filter packets from the command line with tcpdump and BPF expressions. |
+| WS-04 | [tcpdump: Practical Use Cases](workshops/tcpdump_bpf/tcpdump_use_cases.md) | Port-scan detection, monitoring your own attack traffic, and service troubleshooting with tcpdump. |
+| WS-05 | [Scapy: Packet Crafting & Analysis](workshops/scapy/scapy_workshop_guide.md) | Craft, send, receive, and dissect packets in Python with Scapy. |
+| WS-06 | [Scapy: Practical Use Cases](workshops/scapy/scapy_use_cases.md) | Port-scan analysis, packet crafting for pentests, and active network debugging with Scapy. |
+| WS-07 | [Operation XTABAY — Metasploit: Zero to Hero](workshops/metasploit_workshop.md) | Recon, initial access on Linux and Windows targets, Meterpreter, post-exploitation, and msfvenom. |
+| WS-08 | [Operation Lazarus Protocol — Metasploit Workshop Series](workshops/metasploit/README.md) | Story-driven Red Team series in Bronze, Silver, and Gold tiers against Linux and Windows targets. |
+| WS-09 | [Operation ZOLOTO — Rainbow Tables & RainbowCrack](workshops/rainbowcrack_workshop.md) | Generate, sort, and crack with rainbow tables (`rtgen`, `rtsort`, `rcrack`), then discuss the defenses. |
+| WS-10 | [Operation DARK SOCKET — Netstat: Hunt Malicious Connections Like a Blue Teamer](workshops/netstat_workshop.md) | Spot suspicious connections with netstat on Linux and Windows, plus a Blue Team detection playbook. |
+| WS-11 | [Operation OPEN SOCKET — ss: The Network Analyst's Scalpel](workshops/ss_workshop.md) | Inspect and filter sockets with `ss`, the modern replacement for netstat. |
+| WS-12 | [Operation IRON CURTAIN — Firewalls, UFW, and the Art of Firewalking](workshops/ufw_firewalking_workshop.md) | Build and manage UFW rules, map them from the outside with firewalking, then harden and detect. |
+
+---
+
+## CLASS RESOURCES
+
+- [The AI Security Academy Labs](https://labs.theaisecacademy.com/): browser-based interactive labs and games. Learn Nmap in Ghostmap, and explore shells, encryption, the TCP/IP stack, and the cyber kill chain.
+
+---
+
 ## CERTIFICATION — EC-Council Certified Ethical Hacker (CEH v13)
 
 <img src="ecc_academia_logo.png" width="250" alt="EC-Council Academia logo" />
