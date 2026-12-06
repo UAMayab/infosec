@@ -2,9 +2,12 @@
 
 # Anahuac Mayab University 
 ## Information Technology and Digital Business Engineering 
-## Cybersecurity – Spring 2026 
+## Cybersecurity – Spring 2027 
 
-### Book: Maurushat, Alana. Ethical Hacking. Ottawa, Ontario: University of Ottawa Press, 2019. Web. 
+### Semester: January 11 – May 7, 2027
+
+### Book 1: EC-Council. Ethical Hacking and Countermeasures (CEH v13), Volumes 1–4. 
+### Book 2 (reference): Maurushat, Alana. Ethical Hacking. Ottawa, Ontario: University of Ottawa Press, 2019. Web. 
 ### Professor Miguel A. Guirao Aguilera. MGTI, GCIH, CC, GitHub Fundamentals. 
 ### e-mail: miguel.guirao@anahuac.mx 
 
@@ -12,184 +15,96 @@
 
 ---
 
-## 🟢 Now Running — Summer 2026 (Intensive)
-
-A **5-week intensive version** of this course runs June 1 — July 3, 2026.
-Daily M–F, oral defense on every lab, single midterm + final.
-
-➡ **[Open the Summer 2026 syllabus](summer2026/README.md)**
-
-The Summer 2026 build includes a fresh narrative arc — CipherWatch
-Intelligence engagements across AEGIS Energy, VITALIS Healthcare, and
-the BOSPHORUS Collective — with rewritten Lab 9, Lab 11, Lab 12,
-midterm, and final exam. Lab 0 / 7 / 8 / 10 are reused as-is.
-
----
-
-# Cybersecurity – Spring 2026 
+# Cybersecurity – Spring 2027 
 ## INTRODUCTION 
 
 Welcome to your journey into the essential field of cybersecurity. In our increasingly digital world, where everything from personal communications to critical infrastructure depends on interconnected systems, understanding how to protect information and technology has never been more important. This course will equip you with the fundamental knowledge and skills needed to navigate the complex landscape of digital security. 
 
-## WORKSHOPS
-- [Introduction to Nmap](nmap101.md)
-- [tcpdump & BPF Rules: Zero to Hero](workshops/tcpdump_workshop_guide.md)
-- [tcpdump: Practical Use Cases](workshops/tcpdump_use_cases.md)
-- [Operation ZOLOTO — Rainbow Tables & RainbowCrack](workshops/rainbowcrack_workshop.md)
-- [Operation XTABAY — Metasploit: Zero to Hero](workshops/metasploit_workshop.md)
-- [Operation CENOTE — Netcat: The Swiss Army Knife of Hacking](workshops/netcat_workshop.md)
-- [Operation DARK SOCKET — Netstat: Hunt Malicious Connections Like a Blue Teamer](workshops/netstat_workshop.md)
-- [Operation OPEN SOCKET — ss: The Network Analyst's Scalpel](workshops/ss_workshop.md)
+---
 
+## CERTIFICATION — EC-Council Certified Ethical Hacker (CEH v13)
 
-## VM LABS
+Starting in Spring 2027, this course follows the **EC-Council Academia lesson plan for the Certified Ethical Hacker (CEH) v13**.
 
-| Lab | Title | Description |
-|-----|-------|-------------|
-| [Lab 0](vm_labs/lab0/README.md) | Nmap Workshop — Vulnerable VM | Introduction to network scanning and service enumeration with Nmap against a purpose-built vulnerable target |
-| [Lab 1](vm_labs/lab1/README.md) | Web Exploitation & Reconnaissance | Vulnerability assessment and exploitation fundamentals using web-based attack techniques |
-| [Lab 2](vm_labs/lab2/README.md) | Energía Marina — Web Exploitation | Scenario-driven web exploitation lab targeting a fictional industrial company |
-| [Lab 3](vm_labs/lab3/README.md) | Liverpul Corp — Vulnerable VM | General-purpose vulnerable VM environment for security testing and practice |
-| [Lab 4](vm_labs/lab4/README.md) | Lab 4 | Hands-on security lab with a custom vulnerable VM |
-| [Lab 5](vm_labs/lab5/README.md) | Web Exploitation with DVWA | OWASP Top 10:2025 — exploit SQLi, XSS, CSRF, file upload, and command injection against DVWA |
-| [Lab 6](vm_labs/lab6/README.md) | Malware Triage with VirusTotal | Triage 10 real-world file hashes using VirusTotal and produce a written incident analyst report |
-| [Lab 7](vm_labs/lab7/README.md) | Password Cracking with John the Ripper and Hashcat | Extract Linux shadow hashes and Windows NTLM hashes via reverse shell, then crack them with John and hashcat |
-| [Lab 8](vm_labs/lab8/README.md) | Firewall Hardening with UFW and iptables | Configure and harden a Linux firewall using UFW and iptables rules on a purpose-built VM |
-| [Lab 9](vm_labs/lab9/README.md) | Operation VAULT BREACH — Web App Security CTF | Capture 10 flags by exploiting OWASP Top 10:2025 vulnerabilities in a Node.js banking application |
-| [Lab 10](vm_labs/lab10/README.md) | Web Application Security Field Guide | DVWA exploitation reference covering 12 vulnerabilities with Purple Team analysis and payload cheat sheets |
-| [Lab 11](vm_labs/lab11/README.md) | Operation AIRWAVE — Wardriving & WiFi Security Assessment | Passive wireless survey using aircrack-ng suite and gpsd; classify network security posture and deliver a professional assessment report |
-| [Lab 12](vm_labs/lab12/README.md) | Operation VELVET LOCK — TLS Hardening with OpenSSL & Apache | Generate keys and self-signed certificates, configure HTTPS on Apache, enforce redirect and HSTS, harden cipher suites, and compare plaintext vs encrypted traffic captures |
+CEH is EC-Council's vendor-neutral certification for offensive security. It shows that you can think like an attacker and work like a professional. You learn the five phases of ethical hacking (**reconnaissance, scanning, gaining access, maintaining access, and clearing tracks**), and for every attack you also learn the **countermeasure** that defends against it. Think of it as a driver's license for penetration testing: it doesn't make you an expert, but it shows you know how the vehicle works and the rules of the road.
 
+Version 13 covers **20 modules**, from footprinting and network scanning through web, wireless, mobile, IoT/OT, and cloud attacks to cryptography. It also brings **AI-driven techniques** into each phase of the hacking process.
 
-## EXAMS
-- [Midterm #1](exams/midterm1/README.md)
-- [Midterm #2 — Operation SILENT WATCH](exams/midterm2/README.md)
-- [Final Exam — Operation GHOST SIGNAL](exams/final/README.md)
+| Credential | Format |
+|---|---|
+| **CEH (exam 312-50)** | 125 multiple-choice questions · 4 hours |
+| **CEH Practical** | 20 hands-on challenges in a live cyber range · 6 hours |
+| **CEH Master** | Pass both exams |
 
-## QUIZ SERVER
-The IP address of the server is provided by Brightspace.
-- [Online Quiz Server](chat_README.md)
+Exam details can change, so check [EC-Council's official CEH exam page](https://www.eccouncil.org/train-certify/about-the-ceh-exam/) before you register.
 
-## CERTIFICATIONS 
+> 🛡️ **Ethics first.** Every technique in this course is practiced only with written authorization, inside lab environments you own or have explicit permission to test. The difference between an ethical hacker and a criminal is the permission slip.
 
-This course is designed according to the exam objectives of two entry-level security certifications that are very popular in the market. This course is designed to prepare you to pass the TestOut Ethical Hacker Pro (CompTIA) and EC-Council Certified Ethical Hacker certifications. This certification measures not just what you know, but what you can do to evaluate a system's security and make recommendations to make the system more secure. 
+---
 
+## TABLE OF CONTENT
 
-## TABLE OF CONTENT 
+Spring 2027 runs **Monday, January 11 – Friday, May 7, 2027**: 17 weeks, including a two-week Semana Santa / Pascua break.
 
-### Midterm I 
+| Week | Dates | CEH Modules / Activity | Readings |
+|---|---|---|---|
+| 1 | Jan 11 – 15 | **01** Introduction to Ethical Hacking · **02** Footprinting and Reconnaissance | Vol. 1 — Ch. 1–2 |
+| 2 | Jan 18 – 22 | **03** Scanning Networks · **04** Enumeration | Vol. 1 — Ch. 3–4 |
+| 3 | Jan 25 – 29 | **05** Vulnerability Analysis · **06** System Hacking | Vol. 1 — Ch. 5 · Vol. 2 — Ch. 1 |
+| 4 | Feb 1 – 5 | **07** Malware Threats · **08** Sniffing | Vol. 2 — Ch. 2–3 |
+| 5 | Feb 8 – 12 | **09** Social Engineering · **10** Denial-of-Service | Vol. 2 — Ch. 4–5 |
+| 6 | Feb 15 – 19 | 📝 **MIDTERM I** | — |
+| 7 | Feb 22 – 26 | **11** Session Hijacking · **12** Evading IDS, Firewalls, and Honeypots | Vol. 3 — Ch. 1–2 |
+| 8 | Mar 1 – 5 | **13** Hacking Web Servers · **14** Hacking Web Applications | Vol. 3 — Ch. 3–4 |
+| 9 | Mar 8 – 12 | **15** SQL Injection · **16** Hacking Wireless Networks | Vol. 3 — Ch. 5 · Vol. 4 — Ch. 1 |
+| 10 | Mar 15 – 19 | **17** Hacking Mobile Platforms · **18** IoT and OT Hacking | Vol. 4 — Ch. 2–3 |
+| 11 | Mar 22 – 26 | 🌴 *Break: Semana Santa* | — |
+| 12 | Mar 29 – Apr 2 | 🌴 *Break: Pascua* | — |
+| 13 | Apr 5 – 9 | **19** Cloud Computing · **20** Cryptography | Vol. 4 — Ch. 4–5 |
+| 14 | Apr 12 – 16 | 📝 **MIDTERM II** | — |
+| 15 | Apr 19 – 23 | Review: integration of all eight course objectives | — |
+| 16 | Apr 26 – 30 | Research project | — |
+| 17 | May 3 – 7 | 🏁 **FINAL EXAM** | — |
 
-#### Unit 1: 
-- Introduction to Ethical Hacking. 
-- Introduction to Penetration Testing. 
-- Social Engineering & Physical Security. 
+**Readings** refer to Book 1, *Ethical Hacking and Countermeasures* (EC-Council): Vol. 1 *Ethical Hacking Concepts and Methodology* · Vol. 2 *Attack Vectors and Countermeasures* · Vol. 3 *Web Attacks and Defense* · Vol. 4 *Infrastructure Security Threats and Controls*.
 
-#### Unit 2:
-- Reconnaissance
-- Scanning
-- Enumeration
-- Analyze Vulnerabilities
+---
 
-### Midterm II
+## HISTORY
 
-#### Unit 3: 
-- System Hacking.
-- Malware.
+This is the third delivery of the course. The materials from earlier terms are kept in the repository history. The links below point to the [last snapshot that contains them](https://github.com/UAMayab/infosec/tree/0cb152c62c51f8c9d543f9f0f376fae5d094b7ae).
 
-#### Unit 4: 
-- Sniffers, Session Hijacking and Denial of Service (DoS).
-- Intrusion Detection Systems (IDS), Firewalls & Honeypots.
-- Web Servers, Web Applications, and SQL Injections.
+### Spring 2026: Ethical Hacking Foundations
 
-#### Unit 5: 
-- Wi-Fi, Bluetooth, and Mobile Devices.
-- Cloud Computing and Internet of Things (IoT).
-- Cryptography.
+The first delivery was a full semester built around Maurushat's *Ethical Hacking* and aligned with the **TestOut Ethical Hacker Pro (CompTIA)** and **EC-Council CEH** exam objectives. Content was organized into five units across two midterms and a final:
 
-## GRADING 
+- **Units 1–2:** ethical hacking and pentesting intro, social engineering, reconnaissance, scanning, enumeration, vulnerability analysis
+- **Units 3–5:** system hacking, malware, sniffing, session hijacking, DoS, IDS/firewalls/honeypots, web and SQL injection, Wi-Fi/Bluetooth/mobile, cloud and IoT, cryptography
 
-In general, your final grading is calculated in the following way:  
+Highlights:
 
-| Term | Percentage |
-|-----------|------------|
-| Midterm 1 | 30% |
-| Midterm 2	| 30% |
-| Final		| 40% |
+- **13 Vagrant-based VM labs** ([Lab 0–12](https://github.com/UAMayab/infosec/tree/0cb152c62c51f8c9d543f9f0f376fae5d094b7ae/vm_labs)): Nmap, DVWA web exploitation, VirusTotal malware triage, John/hashcat password cracking, UFW/iptables hardening, *Operation VAULT BREACH* (OWASP Top 10:2025 banking CTF), *Operation AIRWAVE* (wardriving), and *Operation VELVET LOCK* (TLS hardening).
+- **CLI workshops:** Nmap, tcpdump & BPF, *ZOLOTO* (RainbowCrack), *XTABAY* (Metasploit), *CENOTE* (Netcat), *DARK SOCKET* (netstat), *OPEN SOCKET* (ss).
+- **[Exams](https://github.com/UAMayab/infosec/tree/0cb152c62c51f8c9d543f9f0f376fae5d094b7ae/exams):** Midterm I (full-scope recon and vulnerability assessment), Midterm II *Operation SILENT WATCH* (Snort IDS), and Final *Operation GHOST SIGNAL* (Year 3000 take-home CTF, 7 VMs, 6 flags, teams of two).
+- **Beyond the lab:** weekly Hack The Box labs, weekly SANS Internet Storm Center diary research, and live quizzes over a netcat chat server.
+- **Grading:** Midterm I 30% · Midterm II 30% · Final 40%.
 
- 
+📦 [Spring 2026 README snapshot](https://github.com/UAMayab/infosec/blob/0cb152c62c51f8c9d543f9f0f376fae5d094b7ae/README.md)
 
-Midterms grading: 
+### Summer 2026: Five-Week Intensive
 
-| Component | Percentage |
-|-----------|------------|
-| Quizzes	|	10% |
-| VM-based Labs	| 10% |
-| Hack the Box	|	15% |
-| Midterm Project | 25% |
+The second delivery compressed the course into **five weeks (June 1 – July 3, 2026)**: 25 online sessions, Monday to Friday. Kali Linux was the required attacker platform. To counter AI-assisted shortcuts, **every lab had a live oral defense** where each student re-ran an exploit on the real VM and explained it in their own words.
 
- 
+Highlights:
 
-Final Project 
+- **One storyline:** students worked as analysts at *CipherWatch Intelligence*, a fictional threat-intel firm, in engagements against AEGIS Energy, VITALIS Healthcare, and the BOSPHORUS Collective. The term alternated Red Team and Blue Team roles.
+- **Rewritten labs:** Lab 9 *Operation HOLLOW POINT* (healthcare web CTF, 10 OWASP flags), Lab 11 *Operation OPEN AIR* (solo wardriving survey), Lab 12 *Operation LAST TRANSMISSION* (TLS hardening capstone). Labs 0, 7, 8, and 10 were reused from Spring.
+- **Mirrored exams:** Midterm *Operation IRON CURTAIN* (Snort detection, Blue Team) and Final *Operation NIGHTCRAWLER* (APT CTF, 7 VMs, 6 MITRE-tagged flags, Red Team). Students defended against the same TTPs in Week 3 that they used offensively in Week 5.
+- **Digital forensics module:** *Operation DEAD RECKONING*, three DFIR workshops on disk, log, and memory forensics.
+- **Grading:** lab artifacts 20% · oral defenses 20% · midterm 25% · final 35%.
 
-    To be defined. 
+📦 [Summer 2026 syllabus and materials](https://github.com/UAMayab/infosec/tree/0cb152c62c51f8c9d543f9f0f376fae5d094b7ae/summer2026)
 
- 
+### Spring 2027: What Changes
 
-## GITHUB REPO 
-
-This course has a strong hands-on component where the student can experiment with the concepts, technologies, and tools to hack different systems. These environments are VM-based and insecure by definition, this means that you should not expose them to the Internet. These VM’s will a LAN IP address assigned during boot time and according to your own LAN environment. 
-
-The definition of all these VMs will be found at our class repo on Github, https://github.com/UAMayab/infosec  
-
-You should clone the repo and make sure that you always have the most up to date one. 
-
-These definitions are self-contained; they will have all the instructions that you need to start them and begin working on them. 
-
-## HACK THE BOX (HTB) 
-
-This is the first time that I am including this excellent resource in a class, Hack the Box (https://www.hackthebox.com/). I highly recommend HTB if you decide to move forward into Cybersecurity as a professional career or just for fun. I use it to keep my skills sharp. 
-
-HTB offers an Academy, a Lab and a Capture the Flag component. With your free account, you have access to the Academy and Labs. In this class we will be using the Labs. Every week I will assign a couple of Labs for you to complete. You can work on them individually or in a team, but evidence of completion will be individually. 
-
-You will have a lot of fun working with the HTB Labs!! Student subscription is just 8 dlls BTW! 
-
- 
-## QUIZZES 
-
-We will have quizzes along the class or at the beginning of a class, and an end of midterm quiz too. These quizzes are based on the content discussed in class, readings, and book chapters that request you to read. 
-
- 
-## PROJECTS 
-
-All projects, either midterm or final projects, are optionally done in teams of two students. That is, either you work alone, or with somebody else and NO MORE. I guess in this class that there will be a blessed person who will be working alone. The content of the projects will be detailed at least two weeks before the due date. 
-
-
-## SANS INTERNET STORM CENTER (ISC) 
-
-The next assignment includes a weekly reading of the SANS Internet Storm Center Diaries every day, starting from Jan 12th 2026. This activity is due every Sunday. What is expected from you? 
-To read every single diary entry for the corresponding week. Pick any one of your interests. 
-
-Do research on that topic to go a little deeper. Create a video presentation to share your findings and have a discussion (<= 7 min). The grading for this activity falls under the Quizzes section. Quiz questions will arise from the diaries. 
-
-URL: https://isc.sans.edu/ 
-
- 
-## MIDTERMS DATES
-| Term | Date |
-|------|------|
-| Midterm I | March 2dn. Midnight. |
-| Midterm II | May 3rd. Midnight. |
-| Final | TBD |
-
-
-## Additional Materials
-- [Cyber Security Advanced Ethical Hacking](https://www.virginiacyberrange.org/courseware/cyber-security-advanced-ethical-hacking)
-- [Social Engineering and Phishing](https://cltc.berkeley.edu/about-us/citizen-clinic/citizen-clinic-cybersecurity-education-center/social-engineering-and-phishing/)
-- [Social-Engineer Framework](https://www.social-engineer.org/framework/general-discussion/)
-- [Security Trough Education](https://www.social-engineer.org/)
-- [Education & Awareness](https://security.berkeley.edu/education-awareness)
-- [Phishing](https://phishingquiz.withgoogle.com/)
-- [NICCS](https://niccs.cisa.gov/)
-- [Try Cyber](https://trycyber.us/challenges/)
-- [CISCO Networking Academy](https://www.netacad.com/)
-- []()
+The course moves from the book-based unit structure to the **EC-Council CEH v13 Academia curriculum**: 20 modules, four official textbook volumes, and weekly discussions, reading assignments, labs, and quizzes. The CEH plan's 12 weeks are spread across the 17-week semester, with two midterms, a research project, and a final. Maurushat's *Ethical Hacking*, the main book in 2026, stays on as a reference. The hands-on, CLI-first, ethics-first approach from the 2026 deliveries carries forward.

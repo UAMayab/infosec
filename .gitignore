@@ -23,3 +23,26 @@ metasploitable3-workspace/
 # Vagrant runtime state — never commit (binary VM state, hundreds of MB)
 .vagrant/
 *.box
+
+# Node (covers any future project; tcpip_wizard has its own but root is unprotected)
+node_modules/
+dist/
+build/
+npm-debug.log*
+yarn-error.log*
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Local env overrides (won't match the intentional lab .env files, which are committed explicitly)
+.env.local
+.env.*.local
+
+# Misc runtime
+*.log
+*.tmp
