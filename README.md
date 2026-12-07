@@ -42,11 +42,72 @@ Spring 2027 runs **Monday, January 11 – Friday, May 7, 2027**: 17 weeks, inclu
 | 12 | Mar 29 – Apr 2 | 🌴 *Break: Pascua* | — |
 | 13 | Apr 5 – 9 | **19** Cloud Computing · **20** Cryptography | Vol. 4 — Ch. 4–5 |
 | 14 | Apr 12 – 16 | 📝 **MIDTERM II** | — |
-| 15 | Apr 19 – 23 | Review: integration of all eight course objectives | — |
+| 15 | Apr 19 – 23 | Review: integration of all eight course objectives, plus capstone labs | — |
 | 16 | Apr 26 – 30 | Research project | — |
 | 17 | May 3 – 7 | 🏁 **FINAL EXAM** | — |
 
 **Readings** refer to Book 1, *Ethical Hacking and Countermeasures* (EC-Council): Vol. 1 *Ethical Hacking Concepts and Methodology* · Vol. 2 *Attack Vectors and Countermeasures* · Vol. 3 *Web Attacks and Defense* · Vol. 4 *Infrastructure Security Threats and Controls*.
+
+---
+
+## GRADING
+
+Your final grade has three components, set by Anáhuac Mayab:
+
+| Component | Weight | Teaching weeks | Exam |
+|---|---|---|---|
+| **Midterm I** | 20% | Weeks 1–5 | Week 6 |
+| **Midterm II** | 20% | Weeks 7–10 | Week 14 |
+| **Final** | 60% | Week 13, Week 15 (capstone labs) and Week 16 (research project) | Week 17, covers the whole course |
+
+Every component is made of the **same five pieces**:
+
+| Piece | Midterm I | Midterm II | Final | Course total |
+|---|---|---|---|---|
+| **Labs** | 4 | 4 | 4 | 12% |
+| **Micro-checks** | 2 | 2 | 2 | 6% |
+| **Weekly quizzes** | 2 | 2 | 2 | 6% |
+| **Reading & discussion threads** | 2 | 2 | 2 | 6% |
+| **Exam** | 10 | 10 | 50 | 70% |
+| **Total** | **20** | **20** | **60** | **100%** |
+
+Within a component, each piece is split equally among its items (for example, every lab in Midterm I is worth the same).
+
+### What each piece is
+
+**Labs.** Hands-on exercises you do in a virtual environment on your own computer: scan, exploit, capture, crack, defend. There are two per teaching week, plus two capstone labs in Week 15. For each lab you submit **your personal token**, which is unique to you and appears only when you really complete the lab, together with your **terminal session log** (`script -t`). A valid token and log earn the lab's full points. An invalid or missing token earns 0.
+
+**Micro-checks.** Short, unannounced oral checks in class. A few students are called at random in each session and asked to share their terminal and explain their last command, in about 2 minutes. Calls are random without replacement, so everyone is called once before anyone is called twice. Each call is scored full, half or 0, and your score is the average of your calls. A call scored 0 also voids the points of the lab being discussed.
+
+**Weekly quizzes.** Five questions, live and timed (5–7 minutes), taken in class on the class quiz server with your camera on. They are based on that week's modules and are low-stakes practice for the proctored CEH certification exam.
+
+**Reading & discussion threads.** A weekly pair of writing tasks based on the week's chapters:
+- **Critique the AI:** ask an AI about the week's topic, find **two mistakes or missing countermeasures** in its answer, and prove one of them with a command in your lab.
+- **Discussion thread:** answer the week's discussion question in your own words.
+- End with a short **AI-use note**: what you asked, what you verified, and what the AI got wrong.
+
+**Exam.** The big, live assessment at the end of each component.
+- **Midterm exam (I and II):** a ~60-minute **live practical** in a fresh virtual environment over Zoom, camera on, while you narrate your work aloud (7 pts). It is followed by a 3-minute **individual check** on one lab step from that period (3 pts).
+- **Final exam:** a **team practical**, a 48-hour take-home CTF (Mon May 3 – Wed May 5) where every member works on their own instance and earns their own token (25 pts), then a **team defense**: a 10-minute presentation, then 3 minutes of questions for each member individually (15 pts), plus the **team research project** (10 pts). The practical earns credit only if you pass the individual questions.
+
+### Teams
+
+You will form teams of 3 in Weeks 1–2. Teams study together and share the final practical, the research project and the defense. **Grading is individual:** every student runs their own lab instance, earns their own tokens and answers their own questions.
+
+### Rules
+
+- **No late submissions.** A deadline is final.
+- **No re-submissions.** Your first submission is the one that is graded.
+- **Absent = 0.** If you are absent for a live quiz, a micro-check call, an exam or a defense, you get a 0 for it.
+- **Justified absences.** If your absence is justified under the university policy, you get a new opportunity for the missed item, following the university's procedure and documentation requirements.
+
+### Required setup
+
+Your computer must run **Ubuntu Linux or Kali Linux** as the host operating system. Labs run in virtual environments on that host, and no lab is graded on any other setup. The tools needed to run them will be announced.
+
+### How to use AI in this class
+
+Think of AI as a co-pilot, never the pilot. Use it the way you would use a good teaching assistant: to explain a concept in different words, to suggest what to try next when you are stuck, to help you read an error message, to quiz you before an exam, and to challenge your reasoning. Do not use it to do the work for you. Pasting a task into an AI and submitting what comes back, or running commands you could not explain, is autopilot, and it leaves you with a grade but no skill. A simple test before you submit anything: can you explain every line of it to me, live, in your own terminal, without the AI? If not, you are not done. AI also gets security wrong with total confidence, with invented flags, outdated syntax and missing countermeasures, so treat every answer as a claim to test in your own lab, never as a fact. Tell me how you used it: written assignments end with a short note on what you asked, what you verified, and what the AI got wrong. In this class that is not a confession, it is part of the skill. The course is built so that the work only counts if you can do it and explain it yourself: personal lab tokens, random checks in class, and live practicals.
 
 ---
 
