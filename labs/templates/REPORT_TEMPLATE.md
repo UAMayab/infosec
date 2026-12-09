@@ -71,5 +71,16 @@ Your candid feedback makes this course better. These points are for completing t
 
 ### 6.5 How many hours did you actually spend on this lab?
 
-## 7. AI-Use Note
+## 7. Critique the AI (10 points)
+Everyone does this section, even if you used no AI for the rest of the lab.
+1. Ask an AI assistant a question about this lab's main topic or tool (for example, how to do the task, or what defends against it). Paste your **prompt** and the **part of its answer you tested**.
+2. Find **two mistakes or missing countermeasures** in the answer: wrong syntax, an invented flag, outdated advice, a missing defense, a claim that is not true.
+3. **Prove at least one of them** with a command in your lab. Paste the command and its output as text. Your session log must show it.
+
+| # | What the AI claimed | What is wrong or missing | How I proved it (command + output) |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
+
+## 8. AI-Use Note
 <If you used AI: what you asked, what you verified in your lab, and what it got wrong. If you didn't use AI, write "I did not use AI for this lab." Honest notes are never penalized.>

@@ -9,7 +9,7 @@
 ### Professor Miguel A. Guirao Aguilera. MGTI, GCIH, CC, GitHub Fundamentals. 
 ### e-mail: miguel.guirao@anahuac.mx 
 
-#### Office Hours: Zoom, Monday & Friday, 30 min after class.
+#### Office Hours: By appointment only.
 
 ---
 
@@ -20,9 +20,7 @@
 - [Grading](#grading)
   - [What each piece is](#what-each-piece-is)
   - [Teams](#teams)
-  - [Rules](#rules)
-  - [Required setup](#required-setup)
-  - [How to use AI in this class](#how-to-use-ai-in-this-class)
+- [Course Policies](#course-policies)
 - [Workshops](#workshops)
 - [References](#references)
 - [Class Resources](#class-resources)
@@ -34,7 +32,7 @@
 # Cybersecurity – Spring 2027 
 ## INTRODUCTION 
 
-Welcome to your journey into the essential field of cybersecurity. In our increasingly digital world, where everything from personal communications to critical infrastructure depends on interconnected systems, understanding how to protect information and technology has never been more important. This course will equip you with the fundamental knowledge and skills needed to navigate the complex landscape of digital security. 
+Every system you rely on, from your phone to a hospital network, was built by people, and anything built by people can be broken by people. In this course you learn to do the breaking **legally, ethically, and with permission**, so you can find weaknesses before a real attacker does. Over 17 weeks you follow the five phases of an attack (reconnaissance, scanning, gaining access, maintaining access, and clearing tracks) using the EC-Council **Certified Ethical Hacker (CEH v13)** curriculum, and for every attack you also learn the countermeasure that stops it. You learn by doing: you build your own lab environment, work from the Linux command line with open-source tools such as Nmap, tcpdump, Scapy, and Metasploit, and write up what you find the way a professional penetration tester would. The goal is not to memorize commands but to **analyze**: to look at an unfamiliar system, decide what to try, and explain what the evidence means. Everything you practice here is for use only on systems you own or are authorized to test.
 
 ---
 
@@ -60,7 +58,7 @@ Spring 2027 runs **Monday, January 11 – Friday, May 7, 2027**: 17 weeks, inclu
 | 14 | Apr 12 – 16 | 📝 **MIDTERM II** | — |
 | 15 | Apr 19 – 23 | Review: integration of all eight course objectives, plus capstone labs | — |
 | 16 | Apr 26 – 30 | Research project | — |
-| 17 | May 3 – 7 | 🏁 **FINAL EXAM** | — |
+| 17 | May 3 – 7 | 🏁 **FINAL TEAM PROJECT** | — |
 
 **Readings** point to Book 1 (Sohaib, *Ethical Hacker’s Certification Guide, CEH v11*) in the [References](#references) section. The modules themselves follow the EC-Council CEH v13 material provided by your instructor.
 
@@ -68,62 +66,55 @@ Spring 2027 runs **Monday, January 11 – Friday, May 7, 2027**: 17 weeks, inclu
 
 ## GRADING
 
-Your final grade has three components, set by Anáhuac Mayab:
+Your final grade has three components, set by Anáhuac Mayab. **Each component is graded out of 100 points.** Brightspace then weights each one: your final grade = 30% of Midterm I + 30% of Midterm II + 40% of the Final.
 
-| Component | Weight | Teaching weeks | Exam |
+| Component | Weight in final grade | Teaching weeks | Exam |
 |---|---|---|---|
-| **Midterm I** | 20% | Weeks 1–5 | Week 6 |
-| **Midterm II** | 20% | Weeks 7–10 | Week 14 |
-| **Final** | 60% | Week 13, Week 15 (capstone labs) and Week 16 (research project) | Week 17, covers the whole course |
+| **Midterm I** | 30% | Weeks 1–5 | Week 6 |
+| **Midterm II** | 30% | Weeks 7–10, Week 13 and Week 15 (capstone labs) | Week 14 |
+| **Final (team project)** | 40% | Week 16 (research project) | Week 17 |
 
-Every component is made of the **same five pieces**:
+Each **midterm** is made of the **same four pieces**. The **Final is different**: it is a **team project**, graded as one single item out of 100 and worth 40% of your final grade, so it is not split into pieces.
 
-| Piece | Midterm I | Midterm II | Final | Course total |
-|---|---|---|---|---|
-| **Labs** | 4 | 4 | 4 | 12% |
-| **Micro-checks** | 2 | 2 | 2 | 6% |
-| **Weekly quizzes** | 2 | 2 | 2 | 6% |
-| **Reading & discussion threads** | 2 | 2 | 2 | 6% |
-| **Exam** | 10 | 10 | 50 | 70% |
-| **Total** | **20** | **20** | **60** | **100%** |
+| Piece | Midterm I (of 100) | Midterm II (of 100) | Share of final grade |
+|---|---|---|---|
+| **Labs** | 25 | 25 | 15% |
+| **Micro-checks** | 10 | 10 | 6% |
+| **Weekly quizzes** | 15 | 15 | 9% |
+| **Exam** | 50 | 50 | 30% |
+| **Midterms total** | **100** | **100** | **60%** |
 
-Within a component, each piece is split equally among its items (for example, every lab in Midterm I is worth the same).
+The other **40%** is the Final team project.
+
+Within a midterm, each piece is split equally among its items (for example, every lab in Midterm I is worth the same).
 
 ### What each piece is
 
-**Labs.** Hands-on exercises you do in a virtual environment on your own computer: scan, exploit, capture, crack, defend. There are two per teaching week, plus two capstone labs in Week 15. Each lab is graded with the **rubric at the top of its lab sheet**. You submit a **Markdown report** with screenshots, your **personal tokens** (unique to you, they appear only when you really complete the lab) and your **terminal session logs** (`script`). A token counts only if your session log shows how you got it. **A report with no valid token at all scores 0**, and a token that belongs to someone else scores 0 for the whole lab.
+**Labs.** Hands-on exercises you do in a virtual environment on your own computer: scan, exploit, capture, crack, defend. There are two per teaching week, plus two capstone labs in Week 15. Each lab is graded with the **rubric at the top of its lab sheet**. You submit a **Markdown report** with screenshots, your **personal tokens** (unique to you, they appear only when you really complete the lab) and your **terminal session logs** (`script`). A token counts only if your session log shows how you got it. **A report with no valid token at all scores 0**, and a token that belongs to someone else scores 0 for the whole lab. Every report also has short AI sections, graded in the lab rubric: **Critique the AI** (not in Lab 0, which is exempt) (ask an AI about the lab's topic, find **two mistakes or missing countermeasures** in its answer, and prove one of them with a command in your lab) and an **AI-use note** (what you asked, what you verified, what the AI got wrong).
 
-**Micro-checks.** Short, unannounced oral checks in class. A few students are called at random in each session and asked to share their terminal and explain their last command, in about 2 minutes. Calls are random without replacement, so everyone is called once before anyone is called twice. Each call is scored full, half or 0, and your score is the average of your calls. A call scored 0 also voids the points of the lab being discussed.
+**Micro-checks.** Short, unannounced oral checks in class. Three students are called in each session and asked to share their terminal and explain their last command, in about 2 minutes. **Two are drawn at random, with replacement:** every student is in the draw every time, so you can be called in consecutive sessions and you cannot know when your turn will come. **The third follows the class roster in order of last name,** picking up each session where the previous one stopped, so every student is called regularly over the semester. Be ready to explain your work at any time. Each call is scored full, half or 0, and your score is the average of your calls. A call scored 0 also voids the points of the lab being discussed.
 
-**Weekly quizzes.** Five questions, live and timed (5–7 minutes), taken in class on the class quiz server with your camera on. They are based on that week's modules and are low-stakes practice for the proctored CEH certification exam.
+**Weekly quizzes.** Five questions, live and timed (5–7 minutes), taken in class on the class quiz server with your camera on. They check that you did the week's reading and understood its modules, and they are practice for the proctored CEH certification exam.
 
-**Reading & discussion threads.** A weekly pair of writing tasks based on the week's chapters:
-- **Critique the AI:** ask an AI about the week's topic, find **two mistakes or missing countermeasures** in its answer, and prove one of them with a command in your lab.
-- **Discussion thread:** answer the week's discussion question in your own words.
-- End with a short **AI-use note**: what you asked, what you verified, and what the AI got wrong.
-
-**Exam.** The big, live assessment at the end of each component.
-- **Midterm exam (I and II):** a ~60-minute **live practical** in a fresh virtual environment over Zoom, camera on, while you narrate your work aloud (7 pts). It is followed by a 3-minute **individual check** on one lab step from that period (3 pts).
-- **Final exam:** a **team practical**, a 48-hour take-home CTF (Mon May 3 – Wed May 5) where every member works on their own instance and earns their own token (25 pts), then a **team defense**: a 10-minute presentation, then 3 minutes of questions for each member individually (15 pts), plus the **team research project** (10 pts). The practical earns credit only if you pass the individual questions.
+**Exam.** The big, live assessment at the end of each midterm.
+- **Midterm exam (I and II):** a ~60-minute **live practical** in a fresh virtual environment over Zoom, camera on, while you narrate your work aloud (35 pts). It is followed by a 3-minute **individual check** on one lab step from that period (15 pts).
+- **Final (team project):** graded as a single item out of 100 with one rubric, published in the project brief. The project ends with a **team defense**: a 10-minute presentation, then 3 minutes of questions for each member individually. Your team carries the project, and every member is still questioned individually: the project earns credit only if you pass the individual questions.
 
 ### Teams
 
-You will form teams of 3 in Weeks 1–2. Teams study together and share the final practical, the research project and the defense. **Grading is individual:** every student runs their own lab instance, earns their own tokens and answers their own questions.
+You will form teams of 3 in Weeks 1–2. Teams study together and share the Final team project. **Grading is individual:** every student runs their own lab instance, earns their own tokens and answers their own questions.
 
-### Rules
+---
 
-- **No late submissions.** A deadline is final.
-- **No re-submissions.** Your first submission is the one that is graded.
-- **Absent = 0.** If you are absent for a live quiz, a micro-check call, an exam or a defense, you get a 0 for it.
-- **Justified absences.** If your absence is justified under the university policy, you get a new opportunity for the missed item, following the university's procedure and documentation requirements.
+## COURSE POLICIES
 
-### Required setup
+All course policies live in one file: **[policies.md](policies.md)**. Read it in Week 1. It is the only place where they are written, so there is nothing to compare or reconcile.
 
-Your computer must run **Ubuntu Linux or Kali Linux** as the host operating system. Labs run in virtual environments on that host, and no lab is graded on any other setup. Requirements and instructions: [Create/Update your Lab Environment](lab_environment/README.md).
-
-### How to use AI in this class
-
-Think of AI as a co-pilot, never the pilot. Use it the way you would use a good teaching assistant: to explain a concept in different words, to suggest what to try next when you are stuck, to help you read an error message, to quiz you before an exam, and to challenge your reasoning. Do not use it to do the work for you. Pasting a task into an AI and submitting what comes back, or running commands you could not explain, is autopilot, and it leaves you with a grade but no skill. A simple test before you submit anything: can you explain every line of it to me, live, in your own terminal, without the AI? If not, you are not done. AI also gets security wrong with total confidence, with invented flags, outdated syntax and missing countermeasures, so treat every answer as a claim to test in your own lab, never as a fact. Tell me how you used it: written assignments end with a short note on what you asked, what you verified, and what the AI got wrong. In this class that is not a confession, it is part of the skill. The course is built so that the work only counts if you can do it and explain it yourself: personal lab tokens, random checks in class, and live practicals.
+- [Ethical and legal use](policies.md#ethical-and-legal-use): what you may and may not attack, and what to do if you find something real.
+- [Academic integrity](policies.md#academic-integrity): tokens, logs, fabrication and citing your sources.
+- [How to use AI in this class](policies.md#how-to-use-ai-in-this-class): AI as a co-pilot, never the pilot.
+- [Deadlines, absences, attendance and appointments](policies.md#deadlines-absences-attendance-and-appointments): late work, absences, grade questions and how to book office hours.
+- [Required setup](policies.md#required-setup): the host operating system your labs must run on.
 
 ---
 

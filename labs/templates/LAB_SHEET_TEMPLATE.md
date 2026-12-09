@@ -15,6 +15,7 @@
 ## 0. Grading Rubric
 
 > Read this first: it is exactly how your report will be graded.
+> *(Template note for the instructor: criteria A–D share 70 points. E–H are fixed at 10 + 5 + 5 + 10. **Lab 0 is exempt from row H** (Critique the AI): drop that row and give its 10 points to A–D.)*
 
 | # | Criterion | Points | Full credit | Partial credit | No credit |
 |---|---|---|---|---|---|
@@ -25,6 +26,7 @@
 | E | **Personal Take Away** | 10 | Specific, connects to something you already knew, asks a real question | Generic or vague | Missing |
 | F | **Report quality** | 5 | Follows the template; Markdown renders; images load | Minor format problems | Not following the template |
 | G | **Lab Feedback** | 5 | All five questions answered honestly (criticism earns full points) | — | Blank or one-word answers |
+| H | **Critique the AI** | 10 | Two real mistakes or missing countermeasures found in the AI's answer; one proved with a command and its output from your lab; AI-use note honest and specific | Only one issue found, or claimed but not proved with evidence | Missing, or issues invented without evidence |
 | | **Total** | **100** | | | |
 | ★ | **Bonus** | +<B> | <bonus objective> | | |
 
@@ -122,7 +124,7 @@ cd ~ && cp -r labXX labXX_<studentID> && zip -r labXX_<studentID>.zip labXX_<stu
 **Checklist before you upload**
 - [ ] Every token in the report also appears in a session log
 - [ ] Every image link works in the preview (see Appendix B)
-- [ ] Personal Take Away, Lab Feedback and AI-use note are filled in
+- [ ] Personal Take Away, Lab Feedback, Critique the AI and AI-use note are filled in
 - [ ] Integrity statement signed
 
 ---
