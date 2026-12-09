@@ -46,3 +46,6 @@ Thumbs.db
 # Misc runtime
 *.log
 *.tmp
+
+# Instructor AI-assistant instructions (private)
+CLAUDE.md

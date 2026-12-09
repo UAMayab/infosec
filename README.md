@@ -75,7 +75,7 @@ Within a component, each piece is split equally among its items (for example, ev
 
 ### What each piece is
 
-**Labs.** Hands-on exercises you do in a virtual environment on your own computer: scan, exploit, capture, crack, defend. There are two per teaching week, plus two capstone labs in Week 15. For each lab you submit **your personal token**, which is unique to you and appears only when you really complete the lab, together with your **terminal session log** (`script -t`). A valid token and log earn the lab's full points. An invalid or missing token earns 0.
+**Labs.** Hands-on exercises you do in a virtual environment on your own computer: scan, exploit, capture, crack, defend. There are two per teaching week, plus two capstone labs in Week 15. Each lab is graded with the **rubric at the top of its lab sheet**. You submit a **Markdown report** with screenshots, your **personal tokens** (unique to you, they appear only when you really complete the lab) and your **terminal session logs** (`script`). A token counts only if your session log shows how you got it. **A report with no valid token at all scores 0**, and a token that belongs to someone else scores 0 for the whole lab.
 
 **Micro-checks.** Short, unannounced oral checks in class. A few students are called at random in each session and asked to share their terminal and explain their last command, in about 2 minutes. Calls are random without replacement, so everyone is called once before anyone is called twice. Each call is scored full, half or 0, and your score is the average of your calls. A call scored 0 also voids the points of the lab being discussed.
 
@@ -103,7 +103,7 @@ You will form teams of 3 in Weeks 1–2. Teams study together and share the fina
 
 ### Required setup
 
-Your computer must run **Ubuntu Linux or Kali Linux** as the host operating system. Labs run in virtual environments on that host, and no lab is graded on any other setup. The tools needed to run them will be announced.
+Your computer must run **Ubuntu Linux or Kali Linux** as the host operating system. Labs run in virtual environments on that host, and no lab is graded on any other setup. Requirements and instructions: [Create/Update your Lab Environment](lab_environment/README.md).
 
 ### How to use AI in this class
 
@@ -132,6 +132,7 @@ Think of AI as a co-pilot, never the pilot. Use it the way you would use a good 
 
 ## CLASS RESOURCES
 
+- [Create/Update your Lab Environment](lab_environment/README.md): host requirements, how to build your semester lab environment in Week 1, and how to update it before each lab.
 - [The AI Security Academy Labs](https://labs.theaisecacademy.com/): browser-based interactive labs and games. Learn Nmap in Ghostmap, and explore shells, encryption, the TCP/IP stack, and the cyber kill chain.
 
 ---
