@@ -6,12 +6,28 @@
 
 ### Semester: January 11 – May 7, 2027
 
-### Book 1: EC-Council. Ethical Hacking and Countermeasures (CEH v13), Volumes 1–4. 
-### Book 2 (reference): Maurushat, Alana. Ethical Hacking. Ottawa, Ontario: University of Ottawa Press, 2019. Web. 
 ### Professor Miguel A. Guirao Aguilera. MGTI, GCIH, CC, GitHub Fundamentals. 
 ### e-mail: miguel.guirao@anahuac.mx 
 
 #### Office Hours: Zoom, Monday & Friday, 30 min after class.
+
+---
+
+## CONTENTS
+
+- [Introduction](#introduction)
+- [Course Schedule](#course-schedule)
+- [Grading](#grading)
+  - [What each piece is](#what-each-piece-is)
+  - [Teams](#teams)
+  - [Rules](#rules)
+  - [Required setup](#required-setup)
+  - [How to use AI in this class](#how-to-use-ai-in-this-class)
+- [Workshops](#workshops)
+- [References](#references)
+- [Class Resources](#class-resources)
+- [Certification — EC-Council CEH v13](#certification--ec-council-certified-ethical-hacker-ceh-v13)
+- [History](#history)
 
 ---
 
@@ -22,7 +38,7 @@ Welcome to your journey into the essential field of cybersecurity. In our increa
 
 ---
 
-## TABLE OF CONTENT
+## COURSE SCHEDULE
 
 Spring 2027 runs **Monday, January 11 – Friday, May 7, 2027**: 17 weeks, including a two-week Semana Santa / Pascua break.
 
@@ -46,7 +62,7 @@ Spring 2027 runs **Monday, January 11 – Friday, May 7, 2027**: 17 weeks, inclu
 | 16 | Apr 26 – 30 | Research project | — |
 | 17 | May 3 – 7 | 🏁 **FINAL EXAM** | — |
 
-**Readings** refer to Book 1, *Ethical Hacking and Countermeasures* (EC-Council): Vol. 1 *Ethical Hacking Concepts and Methodology* · Vol. 2 *Attack Vectors and Countermeasures* · Vol. 3 *Web Attacks and Defense* · Vol. 4 *Infrastructure Security Threats and Controls*.
+**Readings** point to Book 1 (Sohaib, *Ethical Hacker’s Certification Guide, CEH v11*) in the [References](#references) section. The modules themselves follow the EC-Council CEH v13 material provided by your instructor.
 
 ---
 
@@ -127,6 +143,19 @@ Think of AI as a co-pilot, never the pilot. Use it the way you would use a good 
 | WS-10 | [Operation DARK SOCKET — Netstat: Hunt Malicious Connections Like a Blue Teamer](workshops/netstat_workshop.md) | Spot suspicious connections with netstat on Linux and Windows, plus a Blue Team detection playbook. |
 | WS-11 | [Operation OPEN SOCKET — ss: The Network Analyst's Scalpel](workshops/ss_workshop.md) | Inspect and filter sockets with `ss`, the modern replacement for netstat. |
 | WS-12 | [Operation IRON CURTAIN — Firewalls, UFW, and the Art of Firewalking](workshops/ufw_firewalking_workshop.md) | Build and manage UFW rules, map them from the outside with firewalking, then harden and detect. |
+
+---
+
+## REFERENCES
+
+The course content comes from the **EC-Council CEH v13** material that your instructor provides. The books below are **references only**: use them to go deeper or to see a topic explained a second way. Wherever this syllabus points you to a book for a CEH topic, use **Book 1** (the CEH v11 guide). Each entry links to the online copy in the Anáhuac Mayab library.
+
+1. Sohaib, M. (2024). Ethical Hacker’s Certification Guide (CEHv11): A Comprehensive Guide on Penetration Testing Including Network Hacking, Social Engineering, and Vulnerability Assessment (1st ed.). BPB Publications. · [📚 Read it in the Anáhuac Mayab online library](https://anahuac.primo.exlibrisgroup.com/permalink/52ANAHUAC_INST/1ba9mrg/cdi_walterdegruyter_marc_9789391392161)
+2. Maurushat, A. (2024). Ethical Hacking. University of Ottawa Press. https://doi.org/10.1515/9780776627922 · [📚 Read it in the Anáhuac Mayab online library](https://anahuac.primo.exlibrisgroup.com/permalink/52ANAHUAC_INST/1ba9mrg/cdi_walterdegruyter_marc_9780776627922)
+3. Roytman, M., & Bellis, E. (2023). Modern Vulnerability Management: Predictive Cybersecurity (1st ed.). Artech House. · [📚 Read it in the Anáhuac Mayab online library](https://anahuac.primo.exlibrisgroup.com/permalink/52ANAHUAC_INST/narncn/alma994333822805016)
+4. DeForge, T. (2024). Ultimate Penetration Testing with Nmap: Master Cybersecurity Assessments for Network Security, Monitoring, and Scanning Using Nmap (1st ed.). Orange Education Pvt Ltd. · [📚 Read it in the Anáhuac Mayab online library](https://anahuac.primo.exlibrisgroup.com/permalink/52ANAHUAC_INST/narncn/alma994374316205016)
+5. Khawaja, G. (2021). Kali Linux Penetration Testing Bible (1st ed.). Wiley. · [📚 Read it in the Anáhuac Mayab online library](https://anahuac.primo.exlibrisgroup.com/permalink/52ANAHUAC_INST/narncn/alma994332931005016)
+6. Jaswal, N. (2018). Mastering Metasploit: Take Your Penetration Testing and IT Security Skills to a Whole New Level with the Secrets of Metasploit (3rd ed.). Packt Publishing. · [📚 Read it in the Anáhuac Mayab online library](https://anahuac.primo.exlibrisgroup.com/permalink/52ANAHUAC_INST/narncn/alma994341276205016)
 
 ---
 
