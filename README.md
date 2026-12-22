@@ -42,25 +42,25 @@ Spring 2027 runs **Monday, January 11 – Friday, May 7, 2027**: 17 weeks, inclu
 
 | Week | Dates | CEH Modules / Activity | Readings |
 |---|---|---|---|
-| 1 | Jan 11 – 15 | **01** Introduction to Ethical Hacking · **02** Footprinting and Reconnaissance | Vol. 1 — Ch. 1–2 |
-| 2 | Jan 18 – 22 | **03** Scanning Networks · **04** Enumeration | Vol. 1 — Ch. 3–4 |
-| 3 | Jan 25 – 29 | **05** Vulnerability Analysis · **06** System Hacking | Vol. 1 — Ch. 5 · Vol. 2 — Ch. 1 |
-| 4 | Feb 1 – 5 | **07** Malware Threats · **08** Sniffing | Vol. 2 — Ch. 2–3 |
-| 5 | Feb 8 – 12 | **09** Social Engineering · **10** Denial-of-Service | Vol. 2 — Ch. 4–5 |
+| 1 | Jan 11 – 15 | **01** Introduction to Ethical Hacking · **02** Footprinting and Reconnaissance | **01** Ch. 1 Cyber Security, Ethical Hacking, and Penetration Testing · **02** Ch. 4 Reconnaissance |
+| 2 | Jan 18 – 22 | **03** Scanning Networks · **04** Enumeration | **03** Ch. 6 Scanning Networks · **04** Ch. 7 Enumeration |
+| 3 | Jan 25 – 29 | **05** Vulnerability Analysis · **06** System Hacking | **05** Ch. 8 Vulnerability Assessment · **06** Ch. 9 System Hacking |
+| 4 | Feb 1 – 5 | **07** Malware Threats · **08** Sniffing | **07** Ch. 9, section *Backdoor Entry – Trojans* only (for the rest, use the CEH v13 material provided in class) · **08** not covered in Book 1: use the CEH v13 material provided in class |
+| 5 | Feb 8 – 12 | **09** Social Engineering · **10** Denial-of-Service | **09** Ch. 5 Social Engineering · **10** not covered in Book 1: use the CEH v13 material provided in class |
 | 6 | Feb 15 – 19 | 📝 **MIDTERM I** | — |
-| 7 | Feb 22 – 26 | **11** Session Hijacking · **12** Evading IDS, Firewalls, and Honeypots | Vol. 3 — Ch. 1–2 |
-| 8 | Mar 1 – 5 | **13** Hacking Web Servers · **14** Hacking Web Applications | Vol. 3 — Ch. 3–4 |
-| 9 | Mar 8 – 12 | **15** SQL Injection · **16** Hacking Wireless Networks | Vol. 3 — Ch. 5 · Vol. 4 — Ch. 1 |
-| 10 | Mar 15 – 19 | **17** Hacking Mobile Platforms · **18** IoT and OT Hacking | Vol. 4 — Ch. 2–3 |
+| 7 | Feb 22 – 26 | **11** Session Hijacking · **12** Evading IDS, Firewalls, and Honeypots | **11** Ch. 10 Session Hijacking · **12** Ch. 17 Evading Security Measures (IDS and IPS only; for firewalls and honeypots, use the CEH v13 material provided in class) |
+| 8 | Mar 1 – 5 | **13** Hacking Web Servers · **14** Hacking Web Applications | **13** Ch. 11 Web Server Hacking · **14** Ch. 12 Web Application Hacking |
+| 9 | Mar 8 – 12 | **15** SQL Injection · **16** Hacking Wireless Networks | **15** no separate chapter in Book 1: use the CEH v13 material provided in class · **16** Ch. 13 Hacking Wireless Networks |
+| 10 | Mar 15 – 19 | **17** Hacking Mobile Platforms · **18** IoT and OT Hacking | **17** Ch. 14 Hacking Mobile Platforms · **18** Ch. 15 Hacking Cloud, IoT, and OT Platforms (IoT and OT sections) |
 | 11 | Mar 22 – 26 | 🌴 *Break: Semana Santa* | — |
 | 12 | Mar 29 – Apr 2 | 🌴 *Break: Pascua* | — |
-| 13 | Apr 5 – 9 | **19** Cloud Computing · **20** Cryptography | Vol. 4 — Ch. 4–5 |
+| 13 | Apr 5 – 9 | **19** Cloud Computing · **20** Cryptography | **19** Ch. 15 Hacking Cloud, IoT, and OT Platforms (cloud sections) · **20** Ch. 16 Cryptography |
 | 14 | Apr 12 – 16 | 📝 **MIDTERM II** | — |
 | 15 | Apr 19 – 23 | Review: integration of all eight course objectives, plus capstone labs | — |
 | 16 | Apr 26 – 30 | Research project | — |
 | 17 | May 3 – 7 | 🏁 **FINAL TEAM PROJECT** | — |
 
-**Readings** point to Book 1 (Sohaib, *Ethical Hacker’s Certification Guide, CEH v11*) in the [References](#references) section. The modules themselves follow the EC-Council CEH v13 material provided by your instructor.
+**Readings** are chapters of Book 1 (Sohaib, *Ethical Hacker’s Certification Guide, CEH v11*) in the [References](#references) section; chapter numbers and titles are those of the book’s table of contents. Book 1 is a reference, not the course syllabus: the modules follow the EC-Council CEH v13 material provided by your instructor, and where Book 1 has no chapter for a module, that material is your reading.
 
 ---
 

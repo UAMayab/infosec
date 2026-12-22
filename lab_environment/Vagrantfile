@@ -1,0 +1,47 @@
+# -*- mode: ruby -*-
+# Spring 2027 course lab environment.
+#
+# The machine definitions and setup scripts are encrypted in base.enc. They are decrypted in memory when you run
+# any `vagrant` command, and never written to disk as plain files. Part of the exercise is discovering the
+# environment yourself, so there is nothing to read here.
+#
+# First time only:  ./lab setup      (asks for the base key posted on Brightspace; it is stored in .lab_base_key)
+
+require "openssl"
+require "zlib"
+require "stringio"
+require "rubygems/package"
+
+LAB_ROOT = __dir__
+BASE_FILE = File.join(LAB_ROOT, "base.enc")
+KEY_FILE  = File.join(LAB_ROOT, ".lab_base_key")
+
+# Vagrant swallows a plain `exit` inside a Vagrantfile, but always prints the message of an error.
+def lab_fail(msg)
+  raise "\n\n[lab] #{msg}\n"
+end
+
+key = ENV["LAB_BASE_KEY"] || (File.exist?(KEY_FILE) ? File.read(KEY_FILE) : nil)
+lab_fail("No base key yet. Run:  ./lab setup   (the key is posted on Brightspace)") if key.nil? || key.strip.empty?
+key = key.upcase.delete("-\s\r\n")                       # dashes, spaces and case do not matter
+lab_fail("base.enc is missing. Run `git pull` in the course folder.") unless File.exist?(BASE_FILE)
+
+begin
+  data = File.binread(BASE_FILE)
+  raise "format" unless data[0, 8] == "Salted__"        # openssl enc -pbkdf2 format
+  kiv = OpenSSL::PKCS5.pbkdf2_hmac(key, data[8, 8], 200_000, 48, OpenSSL::Digest.new("sha256"))
+  c = OpenSSL::Cipher.new("aes-256-cbc").decrypt
+  c.key = kiv[0, 32]; c.iv = kiv[32, 16]
+  tgz = c.update(data[16..]) + c.final
+  files = {}
+  Gem::Package::TarReader.new(Zlib::GzipReader.new(StringIO.new(tgz))) do |tar|
+    tar.each { |e| files[e.full_name.sub(%r{^\./}, "")] = e.read if e.file? }
+  end
+  raise "content" unless files.key?("environment.rb")
+rescue StandardError
+  lab_fail("Could not open the environment: the base key is wrong (check for typos) or base.enc is damaged.\n" \
+           "Run ./lab setup to enter the key again.")
+end
+
+LAB_FILES = files.freeze                                  # kept in memory only
+eval(LAB_FILES["environment.rb"], TOPLEVEL_BINDING, "environment.rb")

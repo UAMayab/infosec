@@ -62,12 +62,12 @@ By the end of this lab you will be able to:
 
 ## 4. Before You Start
 
-1. Update your environment and deploy this lab:
+1. Update your files and **deploy this lab on your host computer** (not inside Kali). The key is posted on Brightspace:
    ```bash
    cd ~/infosec && git pull
    cd lab_environment
-   vagrant provision --provision-with lab-XX   # asks for this lab's key (posted on Brightspace)
-   vagrant ssh attacker -c "labctl check"
+   ./lab deploy labXX        # asks for this lab's key (hidden as you type)
+   ./lab check
    ```
 2. On the Kali desktop, open a terminal and **start recording** (see [How to record your terminal](#appendix-a--how-to-record-your-terminal-with-script)):
    ```bash
@@ -76,6 +76,7 @@ By the end of this lab you will be able to:
    ```
 3. Copy the report template into your working folder and fill it in as you go:
    ```bash
+   git -C ~/infosec pull || git clone https://github.com/UAMayab/infosec.git ~/infosec    # update Kali's copy of the course files
    cp ~/infosec/labs/labXX/report_template.md ~/labXX/report.md
    ```
 

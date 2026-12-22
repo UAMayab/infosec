@@ -74,31 +74,39 @@ Your computer (the **host**) runs several **virtual machines (VMs)**: complete c
 
 | Piece | What it is |
 |---|---|
-| **Kali Linux** | *Your* machine: a Linux distribution built for security testing, with hundreds of tools preinstalled. You work here all semester. |
+| **Kali Linux** | *Your* machine: a Linux distribution built for security testing, with hundreds of tools preinstalled. You work here all semester. You log in as user **`vagrant`** with password **`vagrant`**. |
 | **Sacbé's servers** | The target machines, which play the client's company network. You'll only reach the ones the ROE allows. |
 | **Vagrant** | The tool that builds and controls all the VMs from a recipe file (`Vagrantfile`). `vagrant up` starts everything; `vagrant provision` deploys a lab. |
 | **`labctl`** | A small course helper inside Kali: `labctl check` tests that everything is up, `labctl register` links the environment to *you*. |
 
+> 🌐 **Kali also has internet access** (through its first network card), because later labs research public information. That does **not** widen your authorization: in **this** lab the real Internet is **out of scope** (ROE §4). Later labs authorize specific public sources, each in its own ROE. Never assume today's permission covers tomorrow's technique.
+
 #### 📘 Background — Terminal survival kit
 Almost everything in this course happens in the **terminal**: you type a command, press Enter, and read the answer.
 
-- **The prompt** (e.g. `kali@kali-A00123456:~$`) shows *user* @ *machine* : *current folder*. `~` means your home folder. When you SSH into another machine, the prompt changes. Always check it to know *where* you are.
+- **The prompt** (e.g. `vagrant@kali-A00123456:~$`) shows *user* @ *machine* : *current folder*. `~` means your home folder. When you SSH into another machine, the prompt changes. Always check it to know *where* you are.
 - A command looks like `command -options arguments`, e.g. `ls -la /etc`.
 - **Tab** auto-completes commands and file names. **↑** brings back previous commands. **Ctrl-C** stops a running command.
 - Lost? `man <command>` opens the manual (`q` to quit), and `<command> --help` shows a short summary. Using these is a professional habit, not a weakness.
-- `sudo` runs one command as the administrator (*root*). Kali asks for your password.
+- `sudo` runs one command as the administrator (*root*). In your Kali VM you are the user `vagrant`, and `sudo` does **not** ask for a password. That is a convenience of this lab VM only: on real systems `sudo` asks for one, and your professor's servers will too.
 
 
-1. **Build your environment** by following [Create/Update your Lab Environment](../../lab_environment/README.md). Run `labctl check` and make sure every line is ✅.
-2. **Register your environment** with your student ID and the **personal lab seed** you received on Brightspace. Your prompt will then show your ID, and every lab will generate your personal tokens:
+1. **Build your environment** by following [Create/Update your Lab Environment](../../lab_environment/README.md) up to the point where the Kali desktop opens and you can log in (section 4, **stop before** `labctl register`).
+2. **Register your environment.** In a terminal **inside Kali**, run the command below and type your student ID and the **personal lab seed** you received on Brightspace. Your prompt will then show your ID (open a new terminal to see it), and every lab will generate your personal tokens:
    ```bash
-   sudo labctl register
+   labctl register
+   labctl check            # every line should now be ✅
+   git clone https://github.com/UAMayab/infosec.git ~/infosec    # the course files, inside Kali too
    ```
-3. **Deploy Lab 0:**
+   Your host and Kali are two separate computers, so each one needs its own copy of the course files. Kali uses its copy for the report templates.
+
+   Then, on your **host** computer, save your clean baseline (details in the setup guide): `vagrant snapshot save baseline`.
+3. **Deploy Lab 0.** This step runs on your **host computer** (the one that runs VirtualBox), *not* inside Kali. Open a terminal there, go to the folder that holds the `Vagrantfile`, and run:
    ```bash
    cd ~/infosec/lab_environment
-   vagrant provision --provision-with lab-00   # asks for the Lab 0 key (posted on Brightspace)
+   ./lab deploy lab00      # asks for the Lab 0 key (posted on Brightspace); the key is hidden as you type
    ```
+   If it says the key is wrong, re-check for typos (dashes, spaces and capital letters don't matter). Then go back to Kali and run `labctl check` again: it should now also test the lab's services. Your Rules of Engagement file, `ROE.txt`, is now on the Kali desktop.
 4. On the Kali desktop, open a terminal and **start recording** (new to `script`? Read [Appendix A](#appendix-a--how-to-record-your-terminal-with-script) first):
    ```bash
    mkdir -p ~/lab00/images && cd ~/lab00
@@ -260,8 +268,21 @@ ssh <username>@www.sacbe.lab
 | 8 | Who are you on this system (user, groups)? | `id` | Your user ID (uid) and groups. Groups decide what you're allowed to do. |
 | 9 | Which accounts can log in with a shell? | `grep -E 'sh$' /etc/passwd` | `/etc/passwd` lists every account; `grep` keeps only lines ending in `sh` (bash, sh, zsh): accounts that can get a terminal. |
 | 10 | Which network interfaces and IP addresses does it have? | `ip -br addr` | `-br` = brief. Each interface is a network card; each IP shows a network the machine is connected to. |
-| 11 | Which TCP ports is it listening on? | `ss -tln` | `ss` = socket statistics; `-t` TCP, `-l` listening, `-n` numbers. Each listening port is a service waiting for connections. |
-| 12 | Can your user run commands as root? | `sudo -l` | Lists what you may run as administrator. "may not run sudo" means you can't. |
+| 11 | Which TCP ports is it listening on? | `ss -tln` | `ss` = socket statistics; `-t` TCP, `-l` listening, `-n` numbers. Each listening port is a service waiting for connections. Read the *Local Address* column carefully (see the box below the table). |
+| 12 | Can your user run commands as root? | `sudo -l` | Lists what you may run as administrator. It asks for *your* password (the one you used to log in; nothing shows as you type). "may not run sudo" means you can't. |
+
+#### 📘 Background — Reading `ss -tln`
+Each line of `ss -tln` is one service waiting for connections. The column that matters most is **Local Address:Port**: *who can reach this service, and on which port*. An annotated example from a *different* machine:
+
+```text
+State   Recv-Q  Send-Q   Local Address:Port    Peer Address:Port
+LISTEN  0       128            0.0.0.0:22           0.0.0.0:*     ← 0.0.0.0 = every network card: reachable over the network
+LISTEN  0       511                  *:8080               *:*     ← * (or [::]) also means every address
+LISTEN  0       128          127.0.0.1:5432         0.0.0.0:*     ← 127.x.x.x = "loopback": only programs ON this machine can connect
+LISTEN  0       4096     127.0.0.53%lo:53           0.0.0.0:*     ← also loopback (the %lo suffix names the interface)
+```
+- The part after the last `:` is the **port**. A service listening on `127.0.0.1` is invisible from other computers: connecting to it from Kali is impossible, so it is not something a remote attacker (or you, in this engagement) can talk to.
+- A service on `0.0.0.0` or `*` is **exposed**: anyone who can reach the machine's network cards can try it. Exposed services are what attackers and defenders both care about.
 
 Type `exit` to log out of the server when you're done.
 
@@ -278,7 +299,7 @@ Sacbé's help desk runs a very old-fashioned service on `www.sacbe.lab` that gre
 
 <details><summary>💡 Hint</summary>
 
-You already have a list of listening ports from Part E. Which one doesn't belong to HTTP, FTP or SSH? A tool that opens a raw TCP connection is in your toolbox.
+Use the `ss -tln` list from Part E. Cross out the ports bound only to `127.…` (Kali can't reach those), and the services you already used (21, 22 and 80). Which exposed port is left? A tool that opens a raw TCP connection is in your toolbox.
 
 </details>
 

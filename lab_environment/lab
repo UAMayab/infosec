@@ -1,0 +1,62 @@
+#!/bin/bash
+# lab: host-side helper. Run it from the folder that holds the Vagrantfile.
+#   lab setup           (first time only) store the base key from Brightspace, then run `vagrant up`
+#   lab deploy <pack>   plant a lab pack (e.g. lab00) on the right VMs, using YOUR personal seed and the lab key
+#   lab check           run `labctl check` inside Kali and show the health table
+#   lab help
+# You register once, inside Kali (`labctl register`). This script reads your seed back from Kali, so you
+# never have to type it on the host.
+set -euo pipefail
+export LAB_GUI="${LAB_GUI:-1}"
+die() { echo "lab: $*" >&2; exit 1; }
+[ -f Vagrantfile ] || die "run this from the folder that contains the Vagrantfile."
+
+seed_from_kali() {
+  vagrant ssh attacker -c 'sudo cat /etc/labctl/seed' 2>/dev/null | tr -d '\r\n' || true
+}
+
+case "${1:-help}" in
+  setup)
+    # store the base key (posted on Brightspace) so that `vagrant` can open the encrypted environment
+    [ -f base.enc ] || die "base.enc not found. Run 'git pull' to get the latest files."
+    if [ -z "${LAB_BASE_KEY:-}" ]; then
+      read -r -s -p "Base key (from Brightspace): " LAB_BASE_KEY || die "no key given."; echo
+    fi
+    LAB_BASE_KEY=$(printf '%s' "$LAB_BASE_KEY" | tr -d '[:space:]-' | tr '[:lower:]' '[:upper:]')
+    [ -n "$LAB_BASE_KEY" ] || die "empty key."
+    # prove the key opens the file before saving it (same format as the lab packs)
+    if ! LAB_PACK_KEY="$LAB_BASE_KEY" openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:LAB_PACK_KEY -in base.enc 2>/dev/null | tar tz >/dev/null 2>&1; then
+      die "that key does not open the environment. Check for typos and try again."
+    fi
+    umask 077; printf '%s\n' "$LAB_BASE_KEY" > .lab_base_key
+    echo "Key saved. Now run: vagrant up"
+    ;;
+  deploy)
+    PACK="${2:-}"; [ -n "$PACK" ] || die "usage: lab deploy <pack>   (e.g. lab deploy lab00)"
+    [[ "$PACK" =~ ^[a-z0-9_-]+$ ]] || die "bad pack name '$PACK'."
+    [ -f "packs/$PACK.enc" ]   || die "packs/$PACK.enc not found. Run 'git pull' to get the latest packs."
+    [ -f "packs/$PACK.roles" ] || die "packs/$PACK.roles not found. Run 'git pull'."
+    SEED=$(seed_from_kali)
+    [[ "$SEED" =~ ^[0-9a-f]{24}$ ]] || die "no registered seed found. Open Kali and run: labctl register"
+    if [ -z "${LAB_PACK_KEY:-}" ]; then
+      read -r -s -p "Key for $PACK (from Brightspace): " LAB_PACK_KEY || die "no key given."; echo
+    fi
+    LAB_PACK_KEY=$(printf '%s' "$LAB_PACK_KEY" | tr -d '[:space:]-' | tr '[:lower:]' '[:upper:]')   # dashes, spaces and case do not matter
+    [ -n "$LAB_PACK_KEY" ] || die "empty key."
+    export LAB_PACK="$PACK" LAB_PACK_KEY LAB_SEED="$SEED"
+    echo "Deploying $PACK with your personal seed (${SEED:0:4}...)"
+    for vm in $(cat "packs/$PACK.roles"); do
+      printf '== %-9s ' "$vm"
+      if out=$(vagrant provision "$vm" --provision-with pack-upload,pack 2>&1); then
+        echo "$out" | grep -E '^\s+[a-z]+: .*(\[pack\]|: done)' | sed 's/^ *[a-z]*: //' | tail -1
+      else
+        echo "FAILED"; echo "$out" | grep -E '\[pack\]|rror' | sed 's/^ *[a-z]*: //' | head -4
+        die "stopped at $vm. Nothing was run on the VMs after it."
+      fi
+    done
+    echo "Deployed $PACK. Now run: lab check"
+    ;;
+  check) vagrant ssh attacker -c 'labctl check' ;;
+  help|-h|--help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) die "unknown command '$1'. Try: lab help" ;;
+esac

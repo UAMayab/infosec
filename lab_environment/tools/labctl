@@ -1,0 +1,121 @@
+#!/bin/bash
+# labctl: lab helper that lives on the attacker (Kali) VM.   labctl <command>
+#
+#   register   store your student ID and personal seed, name this machine kali-<ID>, create your ROE file
+#   check      health table: is MY machine and the in-scope lab environment working?
+#   render     (re)create files from lab templates, e.g. your ROE; lab packs call this
+#   whoami     show who this machine is registered to
+#   help       this text
+#
+# `check` only touches your own machine and the hosts the current lab's rules of engagement allow.
+VERSION="0.1"
+DIR=/etc/labctl
+TEMPLATES=/usr/share/labctl/templates     # lab packs drop *.tmpl files here
+CHECKS=/usr/share/labctl/checks.d         # lab packs drop *.chk files here (one "label|command" per line)
+
+say()  { printf '%s\n' "$*"; }
+die()  { printf 'labctl: %s\n' "$*" >&2; exit 1; }
+as_root() { if [ "$(id -u)" -eq 0 ]; then "$@"; else sudo "$@"; fi; }
+
+norm_id()   { printf '%s' "$1" | tr '[:lower:]' '[:upper:]'; }
+valid_id()  { [[ "$1" =~ ^[A-Z0-9]{4,16}$ ]]; }
+canon_seed(){ printf '%s' "$1" | tr -d '[:space:]-' | tr '[:upper:]' '[:lower:]'; }
+# The last 4 hex chars of a seed are a checksum of "sacbe-seed:<ID>:<first 20>": catches typos, needs no secret.
+seed_ok() {
+  local id="$1" s; s=$(canon_seed "$2")
+  [[ "$s" =~ ^[0-9a-f]{24}$ ]] || return 1
+  [ "$(printf 'sacbe-seed:%s:%s' "$id" "${s:0:20}" | sha256sum | cut -c1-4)" = "${s:20:4}" ]
+}
+token() { # token <LAB> <Tn>
+  printf 'SACBE{%s-%s-%s}' "$1" "$2" "$(printf '%s-%s' "$1" "$2" | openssl dgst -sha256 -hmac "$(cat $DIR/seed)" -r | cut -c1-16)"
+}
+
+registered_id() { [ -r "$DIR/student_id" ] && cat "$DIR/student_id"; }
+
+# ---------------------------------------------------------------- register
+render_templates() {   # render every *.tmpl: first line "#labctl-dest: <path>", placeholders {{STUDENT_ID}} {{TOKEN_Tn}} {{TOKEN_L1_Tn}}
+  local user home id f dest tmp
+  user="${LAB_USER:-${SUDO_USER:-$(id -un)}}"; home=$(getent passwd "$user" | cut -d: -f6); id=$(cat $DIR/student_id)
+  for f in "$TEMPLATES"/*.tmpl; do
+    [ -e "$f" ] || continue
+    dest=$(head -n1 "$f" | sed -n 's|^#labctl-dest: *||p'); [ -n "$dest" ] || continue
+    dest="${dest/#\~/$home}"; mkdir -p "$(dirname "$dest")"; tmp=$(mktemp)
+    tail -n +2 "$f" | sed "s/{{STUDENT_ID}}/$id/g" > "$tmp"
+    local ph lab tn
+    for ph in $(grep -o '{{TOKEN_[A-Z0-9_]*}}' "$tmp" | sort -u); do
+      ph=${ph#\{\{TOKEN_}; ph=${ph%\}\}}
+      if [[ "$ph" == L*_T* ]]; then lab=${ph%%_*}; tn=${ph#*_}; else lab=L0; tn=$ph; fi
+      sed -i "s/{{TOKEN_${ph}}}/$(token "$lab" "$tn")/g" "$tmp"
+    done
+    install -m 0644 -o "$user" -g "$(id -gn "$user")" "$tmp" "$dest"; rm -f "$tmp"
+    say "  created $dest"
+  done
+}
+
+cmd_register() {
+  local id seed force=0
+  [ "${1:-}" = "--force" ] && force=1
+  if [ -r "$DIR/student_id" ] && [ $force -eq 0 ]; then
+    die "already registered as $(registered_id). Ask your professor before re-registering (labctl register --force)."
+  fi
+  say "Register this machine. Your student ID and personal seed are on Brightspace."
+  read -r -p "Student ID: " id; id=$(norm_id "$id")
+  valid_id "$id" || die "a student ID has 4-16 letters/digits."
+  read -r -p "Personal seed (xxxx-xxxx-xxxx-xxxx-xxxx-xxxx): " seed
+  seed_ok "$id" "$seed" || die "that seed does not match this student ID. Check for typos (O vs 0) and that you copied the seed for YOUR ID."
+  as_root mkdir -p "$DIR"
+  canon_seed "$seed" | as_root tee "$DIR/seed" >/dev/null; as_root chmod 0600 "$DIR/seed"
+  printf '%s\n' "$id" | as_root tee "$DIR/student_id" >/dev/null; as_root chmod 0644 "$DIR/student_id"
+  local host="kali-$id"
+  # one privileged step: between a rename and an /etc/hosts update, sudo would warn it cannot resolve the host name
+  as_root bash -c '
+    if grep -q "^127.0.1.1" /etc/hosts; then sed -i "s/^127.0.1.1.*/127.0.1.1 $1/" /etc/hosts; else echo "127.0.1.1 $1" >> /etc/hosts; fi
+    hostnamectl set-hostname "$1"' _ "$host"
+  say "Registered as $id. This machine is now called $host (open a NEW terminal to see it in your prompt)."
+  # rendering reads the seed (root-only), so run it as root but keep files owned by the invoking user
+  if [ "$(id -u)" -eq 0 ]; then render_templates; else sudo bash "$0" render; fi
+  say "Done. Run: labctl check"
+}
+
+# ---------------------------------------------------------------- check
+PASS=0; FAIL=0
+row() { # row <label> <command...>
+  local label="$1"; shift
+  if timeout 6 bash -c "$*" >/dev/null 2>&1; then printf '  ✅  %s\n' "$label"; PASS=$((PASS+1))
+  else printf '  ❌  %s\n' "$label"; FAIL=$((FAIL+1)); fi
+}
+cmd_check() {
+  local id; id=$(registered_id || true)
+  say "labctl $VERSION   $(date '+%Y-%m-%d %H:%M')   host: $(hostname)   kernel: $(uname -r)"
+  say ""; say "Your machine"
+  row "registered (student ID + seed stored)"        "[ -r $DIR/student_id ] && [ -s $DIR/seed ]"
+  row "machine name is kali-<your ID>"               "[ -n '$id' ] && [ \"\$(hostname)\" = 'kali-$id' ]"
+  row "lab network card has its address (203.0.113.66)" "ip -4 addr show | grep -q 'inet 203.0.113.66/'"
+  row "can reach the lab gateway (203.0.113.1)"      "ping -c1 -W2 203.0.113.1"
+  row "lab DNS resolves www.sacbe.lab"               "getent hosts www.sacbe.lab | grep -q 203.0.113.1"
+  row "real internet names resolve (updates, downloads)" "getent hosts github.com"
+  local f line label cmd
+  if ls "$CHECKS"/*.chk >/dev/null 2>&1; then
+    say ""; say "Lab environment (only hosts in scope for your current lab)"
+    for f in "$CHECKS"/*.chk; do
+      while IFS= read -r line; do
+        [ -z "$line" ] || [[ "$line" == \#* ]] && continue
+        label="${line%%|*}"; cmd="${line#*|}"; row "$label" "$cmd"
+      done < "$f"
+    done
+  fi
+  say ""; say "Result: $PASS passed, $FAIL failed."
+  [ $FAIL -eq 0 ] && say "All good." || say "Take a screenshot of this table and send it to your professor, with what you were doing."
+  [ $FAIL -eq 0 ]
+}
+
+cmd_whoami() { local id; id=$(registered_id) || die "not registered. Run: labctl register"; say "$id on $(hostname)"; }
+
+case "${1:-help}" in
+  register) shift; cmd_register "$@" ;;
+  render)   [ -r $DIR/student_id ] || die "not registered yet"; [ "$(id -u)" -eq 0 ] || exec sudo bash "$0" render; render_templates ;;
+  check)    cmd_check ;;
+  whoami)   cmd_whoami ;;
+  help|-h|--help) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) die "unknown command '$1'. Try: labctl help" ;;
+esac

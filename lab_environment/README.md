@@ -3,8 +3,6 @@
 > **Cybersecurity – Spring 2027 · Anáhuac Mayab University**
 > You build this environment **once, in Week 1**, and use it for the whole semester: labs, workshops, the capstone labs and the exams all run inside it.
 
-> ⚠️ **Status: draft.** The environment files (the `Vagrantfile` and the setup scripts) will be published in this folder before Week 1. The requirements below are what you need to get ready **now**.
-
 ---
 
 ## 1. What you are building
@@ -28,7 +26,7 @@ Everything lives on private virtual networks inside your computer. **Nothing you
 | **CPU** | 64-bit x86 (Intel or AMD), 4 cores or more, with **virtualization (VT-x / AMD-V) enabled** in the BIOS/UEFI |
 | **RAM** | **16 GB** |
 | **Free disk** | **80 GB on an SSD** |
-| **Internet** | A good connection for the first build (it downloads several GB) |
+| **Internet** | A fast, stable connection for the first build: it downloads about **17 GB** (the Kali image alone is 15 GB) and can take an hour or more. Start it on campus Wi-Fi or another fast connection. **Several labs also need internet from inside Kali** (public research in Weeks 1-2, tool downloads), so keep the computer online while you work. |
 
 > Apple Silicon (M1–M4) Macs and ARM computers are **not supported**. If your computer does not meet these requirements, talk to me in Week 1. Do not wait until the first lab.
 
@@ -66,44 +64,58 @@ git --version
 
 ## 4. Create your environment (Week 1)
 
-> The commands below show the workflow. They will work once the environment files are published in this folder.
-
 ```bash
 # Get the course repository
 git clone https://github.com/UAMayab/infosec.git
 cd infosec/lab_environment
 
-# Build the whole environment (the first time takes a while)
-vagrant up
+# Store the base key (posted on Brightspace). You do this only once; the key is hidden as you type.
+./lab setup
 
-# Check that every machine and service is up
-vagrant ssh attacker -c "labctl check"
+# Build the whole environment (the first time takes a while: it downloads about 17 GB)
+vagrant up
 ```
 
-- The **Kali desktop** opens in its own window. Log in and **change the default password right away**.
-- Once `labctl check` is all ✅, save a clean baseline of your environment:
-  ```bash
-  vagrant snapshot save baseline
-  ```
-- You will receive your **personal lab seed** through **Brightspace**. Keep it private: your lab tokens depend on it, and sharing it is treated as sharing your work.
+> 🔒 The definition of the environment (the machines, networks and setup scripts) is **encrypted** in `base.enc` and is opened in memory by `vagrant`. This is on purpose: discovering the network is part of the course, so there is nothing to read in this folder. If a `vagrant` command says the key is missing or wrong, run `./lab setup` again.
+
+The **Kali desktop** opens in its own window. Log in as user `vagrant` with password `vagrant`. Then, **inside Kali**, open a terminal and:
+
+1. **Register your environment.** You will receive your **personal lab seed** through **Brightspace** (together with how to write your student ID). Keep the seed private: your lab tokens depend on it, and sharing it is treated as sharing your work.
+   ```bash
+   labctl register
+   ```
+2. **Check that everything works:**
+   ```bash
+   labctl check
+   ```
+   Every line should be ✅. If not, take a screenshot of the table and ask for help (section 7).
+3. **Get the course files inside Kali too.** Your host and Kali are separate computers, and the lab sheets copy the report templates from `~/infosec` in Kali:
+   ```bash
+   git clone https://github.com/UAMayab/infosec.git ~/infosec
+   ```
+4. **Save a clean baseline** (on your **host** computer, in `lab_environment/`). Do steps 1 to 3 *first*, so that restoring the baseline keeps your registration and the course files:
+   ```bash
+   vagrant snapshot save baseline
+   ```
 
 ---
 
-## 5. Update your environment (before each lab)
+## 5. Deploy each lab
 
-New labs are added to the **same** environment. You never build new virtual machines during the semester.
+New labs are added to the **same** environment. You never build new virtual machines during the semester. Each lab sheet tells you the pack name (for example `lab00`).
 
+On your **host** computer (not inside Kali):
 ```bash
 cd infosec
-git pull                                   # get the latest lab files
+git pull                      # get the latest lab files
 cd lab_environment
-vagrant provision --provision-with lab-XX  # deploy the lab (XX = lab number from the lab sheet)
-                                           # it asks for the lab key, posted on Brightspace when the lab opens
-vagrant ssh attacker -c "labctl check"     # confirm everything is up
+./lab deploy lab00            # asks for the lab key, posted on Brightspace when the lab opens
+./lab check                   # same health table as `labctl check`, without leaving the host
 ```
 
+- The key is hidden as you type. Dashes, spaces and capital letters don't matter. If it says the key is wrong, check for typos.
 - **Kali updates:** keep your Kali workstation up to date as usual (`sudo apt update && sudo apt full-upgrade`).
-- **Starting over:** if you break something and want a clean environment (and before each midterm), restore the baseline:
+- **Starting over:** if you break something and want a clean environment (and before each midterm), restore the baseline, then deploy the lab again:
   ```bash
   vagrant snapshot restore baseline
   ```
@@ -118,7 +130,7 @@ vagrant ssh attacker -c "labctl check"     # confirm everything is up
 | Stop it (keeps everything) | `vagrant halt` |
 | See what is running | `vagrant status` |
 | Open a terminal on a machine | `vagrant ssh <name>` |
-| Check health | `vagrant ssh attacker -c "labctl check"` |
+| Check health | `./lab check` |
 
 **Save disk space:** don't take extra snapshots (keep just `baseline`), delete big captures and cracking tables when a lab is over, and run `vagrant box prune` to remove old boxes from previous courses.
 
@@ -126,4 +138,11 @@ vagrant ssh attacker -c "labctl check"     # confirm everything is up
 
 ## 7. Need help?
 
-Send a screenshot of `labctl check` and the exact error message. "It doesn't work" can't be debugged, and a screenshot usually can.
+**`vagrant up` stopped with an error?** The usual cause is a download that failed, for example on Wi-Fi that shows a sign-in page. Open a browser on your host and make sure you are signed in to the network. Then finish the setup of the machine that failed. Its name is at the start of the error lines (`gateway`, `server`, `client` or `attacker`, which is Kali):
+```bash
+vagrant provision attacker    # the machine that failed
+vagrant up                    # creates any machine that is still missing
+```
+Running only `vagrant up` again is **not enough**: Vagrant skips the setup of a machine that already exists, even if that setup failed.
+
+**Something else?** Send a screenshot of `labctl check` and the exact error message. "It doesn't work" can't be debugged, and a screenshot usually can.
