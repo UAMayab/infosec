@@ -115,7 +115,7 @@ cd lab_environment
 
 - The key is hidden as you type. Dashes, spaces and capital letters don't matter. If it says the key is wrong, check for typos.
 - **Kali updates:** keep your Kali workstation up to date as usual (`sudo apt update && sudo apt full-upgrade`).
-- **Starting over:** if you break something and want a clean environment (and before each midterm), go back to your baseline and deploy the lab again.
+- **Starting over:** if you break something and want a clean environment (and before each midterm), go back to your baseline and deploy your labs again.
 
   > ⚠️ **Restoring the baseline erases your work inside Kali.** A snapshot is like a saved game: loading it takes *every* machine back to the moment you saved it. Everything you made in Kali since then is gone, including reports, screenshots and session logs, and there is no undo. **Copy your work to your host first.**
 
@@ -132,10 +132,18 @@ cd lab_environment
 
   # 4. Put your lab folders back into Kali
   vagrant ssh attacker --no-tty -c 'tar xzf -' < ~/kali-backup.tgz
+
+  # 5. Deploy the labs again, IN ORDER, from lab00 to the lab you are working on. Example for Lab 02:
+  ./lab deploy lab00
+  ./lab deploy lab01
+  ./lab deploy lab02
+  ./lab check
   ```
+  **Why all of them?** The baseline has no labs in it, so restoring it removes every lab you deployed, and each lab builds on earlier ones (Lab 02, for example, uses the web server that Lab 0 installs). You need each lab's key again; they are still on Brightspace. **Stop at the lab you are working on:** a later lab changes the machines, and your results would no longer match the lab sheet.
+
   `tar` packs many files into one: `c` creates a package, `t` lists what is in it, and `x` extracts it. Step 1 only copies folders in your Kali home folder whose names start with `lab`. If you saved work anywhere else, such as the Desktop, move it into your lab folder first.
 
-  Before a midterm, skip step 4 so that you start clean. Keep `kali-backup.tgz` on your host until your grades are posted.
+  Before a midterm, skip steps 4 and 5 so that you start clean, and follow the exam instructions. Keep `kali-backup.tgz` on your host until your grades are posted.
 
 ---
 
