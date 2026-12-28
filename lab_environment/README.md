@@ -115,10 +115,27 @@ cd lab_environment
 
 - The key is hidden as you type. Dashes, spaces and capital letters don't matter. If it says the key is wrong, check for typos.
 - **Kali updates:** keep your Kali workstation up to date as usual (`sudo apt update && sudo apt full-upgrade`).
-- **Starting over:** if you break something and want a clean environment (and before each midterm), restore the baseline, then deploy the lab again:
+- **Starting over:** if you break something and want a clean environment (and before each midterm), go back to your baseline and deploy the lab again.
+
+  > ⚠️ **Restoring the baseline erases your work inside Kali.** A snapshot is like a saved game: loading it takes *every* machine back to the moment you saved it. Everything you made in Kali since then is gone, including reports, screenshots and session logs, and there is no undo. **Copy your work to your host first.**
+
+  Run these steps on your **host**, in `lab_environment/`, with Kali running:
   ```bash
+  # 1. Copy all your lab folders (lab00, lab01, ...) from Kali into one file on your host
+  vagrant ssh attacker --no-tty -c 'tar czf - lab*' > ~/kali-backup.tgz
+
+  # 2. Look inside the copy. STOP if your report and logs are not in the list
+  tar tzf ~/kali-backup.tgz
+
+  # 3. Go back to the baseline (this erases your newer work inside Kali)
   vagrant snapshot restore baseline
+
+  # 4. Put your lab folders back into Kali
+  vagrant ssh attacker --no-tty -c 'tar xzf -' < ~/kali-backup.tgz
   ```
+  `tar` packs many files into one: `c` creates a package, `t` lists what is in it, and `x` extracts it. Step 1 only copies folders in your Kali home folder whose names start with `lab`. If you saved work anywhere else, such as the Desktop, move it into your lab folder first.
+
+  Before a midterm, skip step 4 so that you start clean. Keep `kali-backup.tgz` on your host until your grades are posted.
 
 ---
 

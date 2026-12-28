@@ -76,7 +76,7 @@ Your computer (the **host**) runs several **virtual machines (VMs)**: complete c
 |---|---|
 | **Kali Linux** | *Your* machine: a Linux distribution built for security testing, with hundreds of tools preinstalled. You work here all semester. You log in as user **`vagrant`** with password **`vagrant`**. |
 | **Sacbé's servers** | The target machines, which play the client's company network. You'll only reach the ones the ROE allows. |
-| **Vagrant** | The tool that builds and controls all the VMs from a recipe file (`Vagrantfile`). `vagrant up` starts everything; `vagrant provision` deploys a lab. |
+| **Vagrant** | The tool that builds and controls all the VMs from a recipe file (`Vagrantfile`). `vagrant up` starts everything. To add a lab to it, you run the course script `./lab deploy`, which uses Vagrant for you. |
 | **`labctl`** | A small course helper inside Kali: `labctl check` tests that everything is up, `labctl register` links the environment to *you*. |
 
 > 🌐 **Kali also has internet access** (through its first network card), because later labs research public information. That does **not** widen your authorization: in **this** lab the real Internet is **out of scope** (ROE §4). Later labs authorize specific public sources, each in its own ROE. Never assume today's permission covers tomorrow's technique.
