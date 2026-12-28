@@ -93,7 +93,12 @@ The **Kali desktop** opens in its own window. Log in as user `vagrant` with pass
    ```bash
    git clone https://github.com/UAMayab/infosec.git ~/infosec
    ```
-4. **Save a clean baseline** (on your **host** computer, in `lab_environment/`). Do steps 1 to 3 *first*, so that restoring the baseline keeps your registration and the course files:
+4. **Set Kali's clock to Mérida time.** Kali starts with another time zone, and each engagement has a schedule that you must respect:
+   ```bash
+   sudo timedatectl set-timezone America/Merida
+   date                    # should show the same time as your watch
+   ```
+5. **Save a clean baseline** (on your **host** computer, in `lab_environment/`). Do steps 1 to 4 *first*, so that restoring the baseline keeps your registration, the course files and the time zone:
    ```bash
    vagrant snapshot save baseline
    ```

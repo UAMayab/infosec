@@ -100,6 +100,12 @@ Almost everything in this course happens in the **terminal**: you type a command
    ```
    Your host and Kali are two separate computers, so each one needs its own copy of the course files. Kali uses its copy for the report templates.
 
+   Set Kali's clock to Mérida time too, so that the times in your logs are right and you can respect the ROE's schedule:
+   ```bash
+   sudo timedatectl set-timezone America/Merida
+   date                    # should show the same time as your watch
+   ```
+
    Then, on your **host** computer, save your clean baseline (details in the setup guide): `vagrant snapshot save baseline`.
 3. **Deploy Lab 0.** This step runs on your **host computer** (the one that runs VirtualBox), *not* inside Kali. Open a terminal there, go to the folder that holds the `Vagrantfile`, and run:
    ```bash
@@ -377,7 +383,7 @@ Markdown is the **official format for all reports** in this course. It is plain 
 
 **Screenshots vs. text:** paste **terminal output as text** in fenced code blocks, because it can be read and searched. Use **screenshots** for graphical views (browser, Wireshark) and wherever the lab asks for one.
 - Take one on the Kali desktop with `xfce4-screenshooter -r -s ~/lab00/images/` (select a region) or the **Print Screen** key.
-- Always link images with a **relative path** (`images/…`), never `/home/kali/…`.
+- Always link images with a **relative path** (`images/…`), never a full path such as `/home/vagrant/…`.
 
 **Preview before submitting** (inside Kali):
 ```bash
