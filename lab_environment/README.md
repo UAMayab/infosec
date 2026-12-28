@@ -12,7 +12,7 @@ A small, **isolated** virtual network that runs on your own computer:
 - **Your attacker workstation:** a **Kali Linux** virtual machine with a desktop. This is where you work all semester: terminal first, plus GUI tools such as the browser, Burp Suite, Caido and Wireshark.
 - **A target organization:** a few virtual machines and services that make up a small company network. You will discover them yourself during the labs (recon is part of the job), so they are not described here.
 
-Everything lives on private virtual networks inside your computer. **Nothing you attack ever leaves your machine**, and nothing in the lab can reach your home or campus network.
+Everything lives on private virtual networks inside your computer. **Nobody on your home or campus network can reach the lab**, and every target you attack is inside your machine. The lab machines *can* open connections to the outside, because they need the Internet to install software. So check the address before you press Enter: attack only the addresses that each lab authorizes.
 
 > 🎩 **Ethics first.** You are authorized to attack **only** the machines in this environment. The same commands pointed at any other network (your neighbor's Wi-Fi, the campus network, a website) are illegal without written permission. Stay inside the lab.
 
