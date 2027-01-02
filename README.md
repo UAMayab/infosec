@@ -47,18 +47,18 @@ Spring 2027 runs **Monday, January 11 – Friday, May 7, 2027**: 17 weeks, inclu
 | 3 | Jan 25 – 29 | **05** Vulnerability Analysis · **06** System Hacking | **05** Ch. 8 Vulnerability Assessment · **06** Ch. 9 System Hacking |
 | 4 | Feb 1 – 5 | **07** Malware Threats · **08** Sniffing | **07** Ch. 9, section *Backdoor Entry – Trojans* only (for the rest, use the CEH v13 material provided in class) · **08** not covered in Book 1: use the CEH v13 material provided in class |
 | 5 | Feb 8 – 12 | **09** Social Engineering · **10** Denial-of-Service | **09** Ch. 5 Social Engineering · **10** not covered in Book 1: use the CEH v13 material provided in class |
-| 6 | Feb 15 – 19 | 📝 **MIDTERM I** | — |
-| 7 | Feb 22 – 26 | **11** Session Hijacking · **12** Evading IDS, Firewalls, and Honeypots | **11** Ch. 10 Session Hijacking · **12** Ch. 17 Evading Security Measures (IDS and IPS only; for firewalls and honeypots, use the CEH v13 material provided in class) |
+| 6 | Feb 15 – 19 | Catch-up and review for Midterm I (Modules 01–10) | — |
+| 7 | Feb 22 – 26 | 📝 **MIDTERM I: Tuesday, February 23** · **11** Session Hijacking · **12** Evading IDS, Firewalls, and Honeypots | **11** Ch. 10 Session Hijacking · **12** Ch. 17 Evading Security Measures (IDS and IPS only; for firewalls and honeypots, use the CEH v13 material provided in class) |
 | 8 | Mar 1 – 5 | **13** Hacking Web Servers · **14** Hacking Web Applications | **13** Ch. 11 Web Server Hacking · **14** Ch. 12 Web Application Hacking |
 | 9 | Mar 8 – 12 | **15** SQL Injection · **16** Hacking Wireless Networks | **15** no separate chapter in Book 1: use the CEH v13 material provided in class · **16** Ch. 13 Hacking Wireless Networks |
 | 10 | Mar 15 – 19 | **17** Hacking Mobile Platforms · **18** IoT and OT Hacking | **17** Ch. 14 Hacking Mobile Platforms · **18** Ch. 15 Hacking Cloud, IoT, and OT Platforms (IoT and OT sections) |
 | 11 | Mar 22 – 26 | 🌴 *Break: Semana Santa* | — |
 | 12 | Mar 29 – Apr 2 | 🌴 *Break: Pascua* | — |
 | 13 | Apr 5 – 9 | **19** Cloud Computing · **20** Cryptography | **19** Ch. 15 Hacking Cloud, IoT, and OT Platforms (cloud sections) · **20** Ch. 16 Cryptography |
-| 14 | Apr 12 – 16 | 📝 **MIDTERM II** | — |
-| 15 | Apr 19 – 23 | Review: integration of all eight course objectives, plus capstone labs | — |
-| 16 | Apr 26 – 30 | Research project | — |
-| 17 | May 3 – 7 | 🏁 **FINAL TEAM PROJECT** | — |
+| 14 | Apr 12 – 16 | Review: integration of all eight course objectives | — |
+| 15 | Apr 19 – 23 | Capstone labs | — |
+| 16 | Apr 26 – 30 | 📝 **MIDTERM II: Tuesday, April 27** · Research project | — |
+| 17 | May 3 – 7 | 🏁 **FINAL TEAM PROJECT** (the engineering college sets the date of the team defense) | — |
 
 **Readings** are chapters of Book 1 (Sohaib, *Ethical Hacker’s Certification Guide, CEH v11*) in the [References](#references) section; chapter numbers and titles are those of the book’s table of contents. Book 1 is a reference, not the course syllabus: the modules follow the EC-Council CEH v13 material provided by your instructor, and where Book 1 has no chapter for a module, that material is your reading.
 
@@ -70,9 +70,9 @@ Your final grade has three components, set by Anáhuac Mayab. **Each component i
 
 | Component | Weight in final grade | Teaching weeks | Exam |
 |---|---|---|---|
-| **Midterm I** | 30% | Weeks 1–5 | Week 6 |
-| **Midterm II** | 30% | Weeks 7–10, Week 13 and Week 15 (capstone labs) | Week 14 |
-| **Final (team project)** | 40% | Week 16 (research project) | Week 17 |
+| **Midterm I** | 30% | Weeks 1–5 | **Tuesday, February 23** (Week 7) |
+| **Midterm II** | 30% | Weeks 7–10, Week 13 and Week 15 (capstone labs) | **Tuesday, April 27** (Week 16) |
+| **Final (team project)** | 40% | Week 16 (research project) | Team defense, on the date set by the engineering college |
 
 Each **midterm** is made of the **same four pieces**. The **Final is different**: it is a **team project**, graded as one single item out of 100 and worth 40% of your final grade, so it is not split into pieces.
 
@@ -113,7 +113,7 @@ All course policies live in one file: **[policies.md](policies.md)**. Read it in
 - [Ethical and legal use](policies.md#ethical-and-legal-use): what you may and may not attack, and what to do if you find something real.
 - [Academic integrity](policies.md#academic-integrity): tokens, logs, fabrication and citing your sources.
 - [How to use AI in this class](policies.md#how-to-use-ai-in-this-class): AI as a co-pilot, never the pilot.
-- [Deadlines, absences, attendance and appointments](policies.md#deadlines-absences-attendance-and-appointments): late work, absences, grade questions and how to book office hours.
+- [Deadlines, absences, attendance and appointments](policies.md#deadlines-absences-attendance-and-appointments): lab deadlines, late work, absences, attendance, camera, grade questions and how to book office hours.
 - [Required setup](policies.md#required-setup): the host operating system your labs must run on.
 
 ---

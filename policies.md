@@ -41,11 +41,13 @@ Think of AI as a co-pilot, never the pilot. Use it the way you would use a good 
 
 ## Deadlines, absences, attendance and appointments
 
+- **Lab deadline.** Labs are due on **Sundays at 23:59** (Mérida time). Brightspace shows the exact date of each lab.
 - **No late submissions.** A deadline is final.
 - **No re-submissions.** Your first submission is the one that is graded.
 - **Absent = 0.** If you are absent for a live quiz, a micro-check call, an exam or a defense, you get a 0 for it.
 - **Justified absences.** If your absence is justified under the university policy, you get a new opportunity for the missed item, following the university's procedure and documentation requirements.
-- **Attendance.** Attendance follows the Anáhuac Mayab university regulations. Live activities (quizzes, micro-checks, exams, defenses) cannot be made up outside the rule above, so being in class is part of your grade.
+- **Attendance.** Attendance is taken **at the end of each class**, so stay until the end. The class is delivered online: join with the meeting link in Brightspace, from your section's classroom or from anywhere else. Attendance follows the Anáhuac Mayab university regulations. Live activities (quizzes, micro-checks, exams, defenses) cannot be made up outside the rule above, so being in class is part of your grade.
+- **Camera on.** Keep your camera on in every class, wherever you join from.
 - **Grade questions.** If you think an item was graded wrongly, email me within **5 days** of receiving the grade, say which item and which rubric line you dispute, and attach your evidence (report, token, session log). Grades are not discussed in class or in the corridors, and a question is not a negotiation: it is a review of your evidence against the rubric. Formal appeals follow the university procedure.
 - **Appointments.** Office hours are by appointment only. Email miguel.guirao@anahuac.mx with the subject "Cybersecurity – appointment", your name, your team, and what you want to talk about. For lab problems, include the command you ran and the exact error message. I answer within 2 working days.
 
